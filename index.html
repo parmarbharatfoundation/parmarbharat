@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parmar Bharat Foundation | પરમાર ભરત ફાઉન્ડેશન</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #e65100;
+      --primary-light: #ff833a;
+      --secondary: #1b5e20;
+      --bg: #fffaf5;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #555555;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand svg { width: 48px; height: 48px; flex-shrink: 0; }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .brand-text span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-switcher {
+      display: flex;
+      background: #f1f1f1;
+      border-radius: 20px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #444;
+      transition: 0.2s;
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+    .btn-vol {
+      background: var(--secondary);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 22px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #bf360c 0%, #ef6c00 100%);
+      color: #fff;
+      padding: 55px 16px 65px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h2 { font-size: 2rem; font-weight: 800; max-width: 800px; margin: 0 auto 12px; }
+    .hero p { font-size: 1.05rem; max-width: 680px; margin: 0 auto 24px; opacity: 0.95; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-white { background: #fff; color: var(--primary); }
+    .btn-wa { background: #25D366; color: #fff; }
+
+    .stats-wrap {
+      max-width: 1050px;
+      margin: -35px auto 30px;
+      padding: 0 16px;
+    }
+    .stats-grid {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      padding: 20px;
+      gap: 16px;
+      text-align: center;
+    }
+    .stat-item h3 { font-size: 1.7rem; color: var(--primary); font-weight: 800; }
+    .stat-item p { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+
+    .section { max-width: 1120px; margin: 45px auto; padding: 0 16px; }
+    .section-title { text-align: center; margin-bottom: 30px; }
+    .section-title h2 { font-size: 1.75rem; color: var(--primary); font-weight: 800; }
+    .section-title p { color: var(--muted); max-width: 650px; margin: 6px auto 0; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--primary);
+    }
+    .card-icon {
+      width: 48px; height: 48px;
+      background: #fff3e0; color: var(--primary);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+
+    .slogan-box {
+      background: #fff3e0;
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 35px auto;
+      max-width: 900px;
+    }
+    .slogan-box ul { list-style: none; display: grid; gap: 10px; }
+    .slogan-box li { font-size: 1.05rem; font-weight: 700; color: #bf360c; }
+    .slogan-box li i { margin-right: 8px; color: var(--secondary); }
+
+    .donate-box {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+    .donate-options {
+      display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0;
+    }
+    .amt-chip {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .amt-chip:hover { background: #fff; color: var(--secondary); }
+    .bank-card {
+      background: #fff;
+      color: var(--text);
+      padding: 20px;
+      border-radius: 14px;
+    }
+    .bank-card h4 { color: var(--secondary); margin-bottom: 10px; font-size: 1.1rem; }
+    .bank-card p { font-size: 0.92rem; margin-bottom: 6px; word-break: break-word; }
+    .bank-card a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .social-card {
+      display: flex; align-items: center; gap: 15px;
+      padding: 18px; border-radius: 14px;
+      text-decoration: none; color: #fff; font-weight: 700;
+    }
+    .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .fb { background: #1877F2; }
+    .wa { background: #25D366; }
+    .em { background: #d93025; }
+    .social-card i { font-size: 1.9rem; flex-shrink: 0; }
+
+    .float-wa {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #25D366; color: #fff;
+      width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      z-index: 999; text-decoration: none;
+    }
+
+    footer {
+      background: #1a1a1a; color: #ccc;
+      text-align: center; padding: 30px 16px; margin-top: 50px;
+      font-size: 0.9rem;
+    }
+    footer strong { color: #fff; }
+    footer a { color: #ffb74d; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff6b00"/>
+              <stop offset="100%" stop-color="#e65100"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="95" fill="url(#bgGrad)" stroke="#fff3e0" stroke-width="5"/>
+          <circle cx="100" cy="72" r="28" fill="#ffd54f" opacity="0.9"/>
+          <path d="M45 125 Q70 155 100 148 Q130 155 155 125 Q135 135 100 132 Q65 135 45 125 Z" fill="#ffffff"/>
+          <path d="M55 110 Q80 135 100 130 Q120 135 145 110 Q125 120 100 118 Q75 120 55 110 Z" fill="#ffe0b2"/>
+          <path d="M100 92 C100 92 84 78 84 68 C84 61 90 57 95 60 C98 62 100 65 100 65 C100 65 102 62 105 60 C110 57 116 61 116 68 C116 78 100 92 100 92 Z" fill="#d32f2f"/>
+          <text x="100" y="176" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">PBF SEVA</text>
+        </svg>
+        <div class="brand-text">
+          <h1 data-i18n="org_name">પરમાર ભરત ફાઉન્ડેશન</h1>
+          <span>Reg No: E/177472 • Gandhinagar, Gujarat</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('gu', this)">ગુજરાતી</button>
+          <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
+          <button class="lang-btn" onclick="setLang('en', this)">English</button>
+        </div>
+        <a href="volunteer.html" class="btn-vol">
+          <i class="fas fa-hands-helping"></i>
+          <span data-i18n="nav_vol">સેવક બનો</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge" data-i18n="hero_badge">ગાંધીનગર, ગુજરાત • રજી. નં. E/177472</div>
+    <h2 data-i18n="hero_title">સાથે મળીને જરૂરિયાતમંદોની મદદ કરીએ</h2>
+    <p data-i18n="hero_sub">દરેક ભૂખ્યાને ભોજન, ગરીબ બાળકોને શિક્ષણ, શિયાળામાં ગરમ વસ્ત્રો અને અબોલ જીવોની નિઃસ્વાર્થ સેવા — તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.</p>
+    <div class="hero-btns">
+      <a href="#yogdan" class="btn btn-white"><i class="fas fa-heart"></i> <span data-i18n="btn_donate">સેવામાં યોગદાન આપો</span></a>
+      <a href="volunteer.html" class="btn btn-wa"><i class="fas fa-user-plus"></i> <span data-i18n="btn_join">સ્વયંસેવક તરીકે જોડાઓ</span></a>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-wrap">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>37.1K+</h3>
+        <p data-i18n="stat_ig">Instagram સેવા પરિવાર</p>
+      </div>
+      <div class="stat-item">
+        <h3>5,000+</h3>
+        <p data-i18n="stat_fb">Facebook ફોલોઅર્સ</p>
+      </div>
+      <div class="stat-item">
+        <h3>874+</h3>
+        <p data-i18n="stat_posts">સેવા કાર્યોની ઝલક</p>
+      </div>
+      <div class="stat-item">
+        <h3>95124 57008</h3>
+        <p data-i18n="stat_help">24×7 સેવા હેલ્પલાઇન</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seva Activities -->
+  <section class="section">
+    <div class="section-title">
+      <h2 data-i18n="seva_heading">અમારા મુખ્ય સેવા કાર્યો</h2>
+      <p data-i18n="seva_desc">પરમાર ભરત ફાઉન્ડેશન દ્વારા સમાજના છેવાડાના માનવી સુધી પહોંચતા સેવા પ્રકલ્પો</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-utensils"></i></div>
+        <h3 data-i18n="s1_t">અન્નદાન મહાદાન</h3>
+        <p data-i18n="s1_d">ઝૂંપડપટ્ટી અને જરૂરિયાતમંદ વિસ્તારોમાં બાળકો અને વડીલોને નિયમિત પૌષ્ટિક ભોજન અને રાશન કિટ વિતરણ.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-tshirt"></i></div>
+        <h3 data-i18n="s2_t">વસ્ત્ર અને ધાબળા વિતરણ</h3>
+        <p data-i18n="s2_d">“ઠંડી બધાને લાગે છે, પણ રક્ષણ બધાને નથી મળતું” — શિયાળામાં ગરીબ બાળકો અને પરિવારોને ગરમ કપડાં તથા ધાબળા વિતરણ.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-book-open"></i></div>
+        <h3 data-i18n="s3_t">બાળ શિક્ષણ સહાય</h3>
+        <p data-i18n="s3_d">આર્થિક રીતે નબળા વર્ગના બાળકોને ચોપડા, સ્કૂલ બેગ, પેન અને શિક્ષણ સામગ્રી પૂરી પાડી ભવિષ્ય ઉજ્જવળ બનાવવું.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
+        <h3 data-i18n="s4_t">મેડિકલ અને ઇમરજન્સી મદદ</h3>
+        <p data-i18n="s4_d">જરૂરિયાતમંદ દર્દીઓને દવાઓ, સારવાર અને કટોકટીના સમયે તાત્કાલિક માનવતાવાદી સહાય.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-paw"></i></div>
+        <h3 data-i18n="s5_t">અબોલ જીવદયા</h3>
+        <p data-i18n="s5_d">ગૌમાતા, શ્વાન અને પક્ષીઓ માટે ઘાસચારો, પાણીના કુંડા અને સારવારની સેવા.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-seedling"></i></div>
+        <h3 data-i18n="s6_t">પર્યાવરણ અને વૃક્ષારોપણ</h3>
+        <p data-i18n="s6_d">ગાંધીનગર અને આસપાસના ગામોમાં વૃક્ષારોપણ અને તેના ઉછેરની જવાબદારી.</p>
+      </div>
+    </div>
+
+    <!-- Inspiring Slogans -->
+    <div class="slogan-box">
+      <ul>
+        <li><i class="fas fa-quote-left"></i> <span data-i18n="sl1">“માનવ સેવા પરમો ધર્મ: — સાથે મળીને જરૂરિયાતમંદોની મદદ કરીએ.”</span></li>
+        <li><i class="fas fa-quote-left"></i> <span data-i18n="sl2">“ઠંડી બધાને લાગે છે, પણ રક્ષણ બધાને નથી મળતું... આવો બાળકો માટે આગળ આવીએ.”</span></li>
+        <li><i class="fas fa-quote-left"></i> <span data-i18n="sl3">“તમારો નાનકડો સહયોગ, કોઈના ઘરનો ચૂલો સળગાવી શકે છે.”</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Donation / Yogdan Section -->
+  <section class="section" id="yogdan">
+    <div class="donate-box">
+      <div>
+        <h2 style="font-size:1.7rem; margin-bottom:10px;" data-i18n="don_title">સેવા કાર્યમાં તમારું યોગદાન આપો</h2>
+        <p data-i18n="don_desc">તમારા જન્મદિવસ, લગ્નતિથિ કે શુભ પ્રસંગે જરૂરિયાતમંદ બાળકોના ચહેરા પર સ્મિત લાવો. યોગદાન આપ્યા બાદ WhatsApp પર સ્ક્રીનશોટ મોકલો જેથી તમારા નામ સાથે સેવા ફોટો શેર કરી શકાય.</p>
+        <div class="donate-options">
+          <button class="amt-chip" onclick="sendDonateWA('₹251')">₹251 (બાળ ભોજન)</button>
+          <button class="amt-chip" onclick="sendDonateWA('₹501')">₹501 (ગરમ ધાબળો)</button>
+          <button class="amt-chip" onclick="sendDonateWA('₹1,100')">₹1,100 (રાશન કિટ)</button>
+          <button class="amt-chip" onclick="sendDonateWA('₹2,100+')">₹2,100+ (મહાસેવા)</button>
+        </div>
+        <button class="btn btn-wa" onclick="sendDonateWA('')">
+          <i class="fab fa-whatsapp"></i> <span data-i18n="don_wa_btn">WhatsApp પર યોગદાનની વિગત મોકલો</span>
+        </button>
+      </div>
+
+      <div class="bank-card">
+        <h4 data-i18n="bank_head">સત્તાવાર સંસ્થા વિગતો (Official Details)</h4>
+        <p><strong>Trust Name:</strong> Parmar Bharat Foundation</p>
+        <p><strong>Registration No:</strong> E/177472</p>
+        <p><strong>Helpline / WhatsApp:</strong> <a href="tel:+919512457008">+91 95124 57008</a></p>
+        <p><strong>Official Email:</strong> <a href="mailto:parmarbharatfoundation2026@gmail.com">parmarbharatfoundation2026@gmail.com</a></p>
+        <p><strong>Location:</strong> Gandhinagar, Gujarat</p>
+        <p style="margin-top:10px; font-size:0.85rem; color:#1b5e20; font-weight:700;" data-i18n="bank_note">
+          * યોગદાન માટે UPI / બેંક વિગત મેળવવા સીધો 9512457008 પર સંપર્ક અથવા WhatsApp કરો.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media & Contact Integration -->
+  <section class="section">
+    <div class="section-title">
+      <h2 data-i18n="soc_title">અમારી સાથે જોડાઓ</h2>
+      <p data-i18n="soc_sub">રોજિંદા સેવા કાર્યોના લાઈવ વીડિયો, અપડેટ્સ અને સીધો સંપર્ક</p>
+    </div>
+    <div class="social-grid">
+      <a href="https://www.instagram.com/parmarbharat02/" target="_blank" class="social-card ig">
+        <i class="fab fa-instagram"></i>
+        <div>
+          <div>Instagram</div>
+          <small>@parmarbharat02 • 37.1K+</small>
+        </div>
+      </a>
+      <a href="https://www.facebook.com/parmar.bharat.37604" target="_blank" class="social-card fb">
+        <i class="fab fa-facebook"></i>
+        <div>
+          <div>Facebook</div>
+          <small>Parmar Bharat • 5K+</small>
+        </div>
+      </a>
+      <a href="https://wa.me/919512457008?text=%E0%AA%9C%E0%AA%AF%20%E0%AA%B9%E0%AA%BF%E0%AA%A8%E0%AB%8D%E0%AA%A6%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20Parmar%20Bharat%20Foundation%20%E0%AA%B8%E0%AA%BE%E0%AA%A5%E0%AB%87%20%E0%AA%B8%E0%AB%87%E0%AA%B5%E0%AA%BE%E0%AA%AE%E0%AA%BE%E0%AA%82%20%E0%AA%9C%E0%AB%8B%E0%AA%A1%E0%AA%BE%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87." target="_blank" class="social-card wa">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+          <div>WhatsApp / Call</div>
+          <small>+91 95124 57008</small>
+        </div>
+      </a>
+      <a href="mailto:parmarbharatfoundation2026@gmail.com" class="social-card em">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <div>Official Email</div>
+          <small style="font-size:0.75rem;">parmarbharatfoundation2026@gmail.com</small>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/919512457008" target="_blank" class="float-wa" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Parmar Bharat Foundation (પરમાર ભરત ફાઉન્ડેશન)</strong></p>
+    <p>Reg No: E/177472 | Helpline: <a href="tel:+919512457008">9512457008</a> | Gandhinagar, Gujarat</p>
+    <p>Email: <a href="mailto:parmarbharatfoundation2026@gmail.com">parmarbharatfoundation2026@gmail.com</a></p>
+    <p style="margin-top:8px; font-size:0.82rem;">© 2026 Parmar Bharat Foundation. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      gu: {
+        org_name: "પરમાર ભરત ફાઉન્ડેશન",
+        nav_vol: "સેવક બનો",
+        hero_badge: "ગાંધીનગર, ગુજરાત • રજી. નં. E/177472",
+        hero_title: "સાથે મળીને જરૂરિયાતમંદોની મદદ કરીએ",
+        hero_sub: "દરેક ભૂખ્યાને ભોજન, ગરીબ બાળકોને શિક્ષણ, શિયાળામાં ગરમ વસ્ત્રો અને અબોલ જીવોની નિઃસ્વાર્થ સેવા — તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.",
+        btn_donate: "સેવામાં યોગદાન આપો",
+        btn_join: "સ્વયંસેવક તરીકે જોડાઓ",
+        stat_ig: "Instagram સેવા પરિવાર",
+        stat_fb: "Facebook ફોલોઅર્સ",
+        stat_posts: "સેવા કાર્યોની ઝલક",
+        stat_help: "24×7 સેવા હેલ્પલાઇન",
+        seva_heading: "અમારા મુખ્ય સેવા કાર્યો",
+        seva_desc: "પરમાર ભરત ફાઉન્ડેશન દ્વારા સમાજના છેવાડાના માનવી સુધી પહોંચતા સેવા પ્રકલ્પો",
+        s1_t: "અન્નદાન મહાદાન",
+        s1_d: "ઝૂંપડપટ્ટી અને જરૂરિયાતમંદ વિસ્તારોમાં બાળકો અને વડીલોને નિયમિત પૌષ્ટિક ભોજન અને રાશન કિટ વિતરણ.",
+        s2_t: "વસ્ત્ર અને ધાબળા વિતરણ",
+        s2_d: "“ઠંડી બધાને લાગે છે, પણ રક્ષણ બધાને નથી મળતું” — શિયાળામાં ગરીબ બાળકો અને પરિવારોને ગરમ કપડાં તથા ધાબળા વિતરણ.",
+        s3_t: "બાળ શિક્ષણ સહાય",
+        s3_d: "આર્થિક રીતે નબળા વર્ગના બાળકોને ચોપડા, સ્કૂલ બેગ, પેન અને શિક્ષણ સામગ્રી પૂરી પાડી ભવિષ્ય ઉજ્જવળ બનાવવું.",
+        s4_t: "મેડિકલ અને ઇમરજન્સી મદદ",
+        s4_d: "જરૂરિયાતમંદ દર્દીઓને દવાઓ, સારવાર અને કટોકટીના સમયે તાત્કાલિક માનવતાવાદી સહાય.",
+        s5_t: "અબોલ જીવદયા",
+        s5_d: "ગૌમાતા, શ્વાન અને પક્ષીઓ માટે ઘાસચારો, પાણીના કુંડા અને સારવારની સેવા.",
+        s6_t: "પર્યાવરણ અને વૃક્ષારોપણ",
+        s6_d: "ગાંધીનગર અને આસપાસના ગામોમાં વૃક્ષારોપણ અને તેના ઉછેરની જવાબદારી.",
+        sl1: "“માનવ સેવા પરમો ધર્મ: — સાથે મળીને જરૂરિયાતમંદોની મદદ કરીએ.”",
+        sl2: "“ઠંડી બધાને લાગે છે, પણ રક્ષણ બધાને નથી મળતું... આવો બાળકો માટે આગળ આવીએ.”",
+        sl3: "“તમારો નાનકડો સહયોગ, કોઈના ઘરનો ચૂલો સળગાવી શકે છે.”",
+        don_title: "સેવા કાર્યમાં તમારું યોગદાન આપો",
+        don_desc: "તમારા જન્મદિવસ, લગ્નતિથિ કે શુભ પ્રસંગે જરૂરિયાતમંદ બાળકોના ચહેરા પર સ્મિત લાવો. યોગદાન આપ્યા બાદ WhatsApp પર સ્ક્રીનશોટ મોકલો જેથી તમારા નામ સાથે સેવા ફોટો શેર કરી શકાય.",
+        don_wa_btn: "WhatsApp પર યોગદાનની વિગત મોકલો",
+        bank_head: "સત્તાવાર સંસ્થા વિગતો (Official Details)",
+        bank_note: "* યોગદાન માટે UPI / બેંક વિગત મેળવવા સીધો 9512457008 પર સંપર્ક અથવા WhatsApp કરો.",
+        soc_title: "અમારી સાથે જોડાઓ",
+        soc_sub: "રોજિંદા સેવા કાર્યોના લાઈવ વીડિયો, અપડેટ્સ અને સીધો સંપર્ક"
+      },
+      hi: {
+        org_name: "परमार भरत फाउंडेशन",
+        nav_vol: "सेवक बनें",
+        hero_badge: "गांधीनगर, गुजरात • रजि. नं. E/177472",
+        hero_title: "साथ मिलकर ज़रूरतमंदों की मदद करें",
+        hero_sub: "हर भूखे को भोजन, गरीब बच्चों को शिक्षा, सर्दियों में गर्म कपड़े और बेज़ुबान जीवों की निःस्वार्थ सेवा — आपका एक छोटा सहयोग किसी का जीवन बदल सकता है।",
+        btn_donate: "सेवा में योगदान दें",
+        btn_join: "स्वयंसेवक बनें",
+        stat_ig: "Instagram सेवा परिवार",
+        stat_fb: "Facebook फॉलोअर्स",
+        stat_posts: "सेवा कार्यों की झलक",
+        stat_help: "24×7 सेवा हेल्पलाइन",
+        seva_heading: "हमारे मुख्य सेवा कार्य",
+        seva_desc: "परमार भरत फाउंडेशन द्वारा समाज के अंतिम व्यक्ति तक पहुँचने वाले सेवा प्रकल्प",
+        s1_t: "अन्नदान महादान",
+        s1_d: "ज़रूरतमंद बस्तियों में बच्चों और बुजुर्गों को नियमित पौष्टिक भोजन और राशन किट वितरण।",
+        s2_t: "वस्त्र और कंबल वितरण",
+        s2_d: "“ठंड सबको लगती है, पर सुरक्षा सबको नहीं मिलती” — सर्दियों में गरीब बच्चों और परिवारों को गर्म कपड़े और कंबल वितरण।",
+        s3_t: "बाल शिक्षा सहायता",
+        s3_d: "आर्थिक रूप से कमज़ोर वर्ग के बच्चों को किताबें, स्कूल बैग और शिक्षा सामग्री प्रदान करना।",
+        s4_t: "मेडिकल और इमरजेंसी मदद",
+        s4_d: "ज़रूरतमंद मरीज़ों को दवाइयाँ, इलाज और आपातकालीन समय में त्वरित सहायता।",
+        s5_t: "जीवदया सेवा",
+        s5_d: "गौमाता, श्वान और पक्षियों के लिए चारा, पानी और उपचार की सेवा।",
+        s6_t: "पर्यावरण और वृक्षारोपण",
+        s6_d: "गांधीनगर और आसपास के गाँवों में वृक्षारोपण और संरक्षण।",
+        sl1: "“मानव सेवा परमो धर्म: — साथ मिलकर ज़रूरतमंदों की मदद करें।”",
+        sl2: "“ठंड सबको लगती है, पर सुरक्षा सबको नहीं मिलती... आइए बच्चों के लिए आगे आएं।”",
+        sl3: "“आपका छोटा सा सहयोग, किसी के घर का चूल्हा जला सकता है।”",
+        don_title: "सेवा कार्य में अपना योगदान दें",
+        don_desc: "अपने जन्मदिन, सालगिरह या शुभ अवसर पर ज़रूरतमंद बच्चों के चेहरे पर मुस्कान लाएं। योगदान के बाद WhatsApp पर स्क्रीनशॉट भेजें।",
+        don_wa_btn: "WhatsApp पर योगदान विवरण भेजें",
+        bank_head: "आधिकारिक संस्था विवरण",
+        bank_note: "* योगदान के लिए UPI / बैंक विवरण प्राप्त करने हेतु 9512457008 पर संपर्क या WhatsApp करें।",
+        soc_title: "हमसे जुड़ें",
+        soc_sub: "दैनिक सेवा कार्यों के लाइव वीडियो, अपडेट और सीधा संपर्क"
+      },
+      en: {
+        org_name: "Parmar Bharat Foundation",
+        nav_vol: "Join Volunteer",
+        hero_badge: "Gandhinagar, Gujarat • Reg No: E/177472",
+        hero_title: "Together Let's Help Those in Need",
+        hero_sub: "Food for the hungry, education for underprivileged children, winter clothes for the needy, and selfless care for voiceless animals — your small contribution can change a life.",
+        btn_donate: "Contribute to Seva",
+        btn_join: "Become a Volunteer",
+        stat_ig: "Instagram Seva Family",
+        stat_fb: "Facebook Followers",
+        stat_posts: "Seva Activities Shared",
+        stat_help: "24×7 Seva Helpline",
+        seva_heading: "Our Core Seva Initiatives",
+        seva_desc: "Grassroots humanitarian projects reaching the most vulnerable communities across Gandhinagar & Gujarat",
+        s1_t: "Food & Ration Distribution",
+        s1_d: "Regular nutritious meal drives and monthly grocery kits for underprivileged families and elders.",
+        s2_t: "Winter Clothes & Blankets",
+        s2_d: "“Everyone feels the cold, yet not everyone has protection” — distributing warm sweaters and blankets to street children.",
+        s3_t: "Child Education Support",
+        s3_d: "Providing notebooks, school bags, stationery, and educational support to children from low-income families.",
+        s4_t: "Medical & Emergency Aid",
+        s4_d: "Immediate humanitarian assistance, medicines, and treatment support during medical emergencies.",
+        s5_t: "Animal Welfare (Jivdaya)",
+        s5_d: "Feeding stray animals, placing water bowls for birds, and supporting treatment for injured animals.",
+        s6_t: "Environment & Plantation",
+        s6_d: "Tree plantation drives and environmental awareness across Gandhinagar and nearby villages.",
+        sl1: "“Manav Seva Parmo Dharma — Together let's help those in need.”",
+        sl2: "“Everyone feels the cold, yet not everyone has protection... Let's step forward for the children.”",
+        sl3: "“Your small contribution can light the stove in someone's home.”",
+        don_title: "Contribute to Our Seva Mission",
+        don_desc: "Celebrate your birthday, anniversary, or special occasion by bringing smiles to underprivileged children. Share your contribution details on WhatsApp for personalized Seva updates.",
+        don_wa_btn: "Send Contribution Details on WhatsApp",
+        bank_head: "Official Trust Details",
+        bank_note: "* For official UPI / Bank details, call or WhatsApp directly at +91 95124 57008.",
+        soc_title: "Connect With Us",
+        soc_sub: "Watch daily ground-level seva reels, community updates, and direct contact"
+      }
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+    }
+
+    function sendDonateWA(amount) {
+      const msg = amount
+        ? `જય હિન્દ, મારે Parmar Bharat Foundation ના સેવા કાર્યમાં ${amount} નું યોગદાન આપવું છે. કૃપા કરીને UPI / Bank વિગત મોકલો.`
+        : `જય હિન્દ, મારે Parmar Bharat Foundation ના સેવા કાર્યમાં યોગદાન આપવું છે. કૃપા કરીને વિગત મોકલો.`;
+      window.open(`https://wa.me/919512457008?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
