@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Registration | Parmar Bharat Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --primary: #e65100; --secondary: #1b5e20; --bg: #fffaf5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background: var(--bg); color: #222;
+    }
+    header {
+      background: #fff; padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .back-link { text-decoration: none; color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .lang-switcher { display: flex; background: #f1f1f1; border-radius: 20px; padding: 3px; }
+    .lang-btn { border: none; background: transparent; padding: 5px 11px; border-radius: 16px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+
+    .container { max-width: 620px; margin: 30px auto; padding: 0 16px; }
+    .form-card {
+      background: #fff; padding: 28px 22px; border-radius: 16px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.08); border-top: 5px solid var(--secondary);
+    }
+    .form-card h2 { color: var(--secondary); font-size: 1.55rem; margin-bottom: 6px; }
+    .form-card p { color: #555; font-size: 0.92rem; margin-bottom: 20px; }
+
+    .group { margin-bottom: 15px; }
+    label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.92rem; }
+    input, select {
+      width: 100%; padding: 11px 13px; border: 1.5px solid #ddd; border-radius: 10px;
+      font-family: inherit; font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    @media(max-width: 480px) { .btn-row { grid-template-columns: 1fr; } }
+
+    .submit-btn {
+      width: 100%; color: #fff; border: none; padding: 13px;
+      border-radius: 30px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .wa-btn { background: #25D366; }
+    .em-btn { background: #d93025; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> <span data-i18n="back">હોમ પેજ પર જાઓ</span></a>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('gu', this)">ગુજરાતી</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
+      <button class="lang-btn" onclick="setLang('en', this)">English</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="form-card">
+      <h2 data-i18n="title">સ્વયંસેવક (Volunteer) નોંધણી ફોર્મ</h2>
+      <p data-i18n="sub">પરમાર ભરત ફાઉન્ડેશન (Reg: E/177472) ની સેવા ટીમ સાથે જોડાઈને જરૂરિયાતમંદોની મદદમાં સહભાગી બનો.</p>
+
+      <form id="volForm" onsubmit="submitVolunteer(event, 'wa')">
+        <div class="group">
+          <label data-i18n="l_name">પૂરું નામ *</label>
+          <input type="text" id="vName" required placeholder="દા.ત. રાહુલભાઈ પટેલ">
+        </div>
+
+        <div class="group">
+          <label data-i18n="l_phone">મોબાઇલ / WhatsApp નંબર *</label>
+          <input type="tel" id="vPhone" required placeholder="9876543210">
+        </div>
+
+        <div class="group">
+          <label data-i18n="l_city">શહેર / ગામ / વિસ્તાર *</label>
+          <input type="text" id="vCity" required placeholder="દા.ત. ગાંધીનગર / સરગાસણ">
+        </div>
+
+        <div class="group">
+          <label data-i18n="l_seva">કઈ સેવામાં જોડાવા માંગો છો? *</label>
+          <select id="vType">
+            <option value="અન્નદાન અને ભોજન વિતરણ">અન્નદાન અને ભોજન વિતરણ</option>
+            <option value="વસ્ત્ર અને ધાબળા વિતરણ">વસ્ત્ર અને ધાબળા વિતરણ</option>
+            <option value="બાળ શિક્ષણ સહાય">બાળ શિક્ષણ સહાય</option>
+            <option value="મેડિકલ / બ્લડ ડોનેશન">મેડિકલ / બ્લડ ડોનેશન</option>
+            <option value="અબોલ જીવદયા અને વૃક્ષારોપણ">અબોલ જીવદયા અને વૃક્ષારોપણ</option>
+            <option value="તમામ સેવા કાર્યો">તમામ સેવા કાર્યો</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label data-i18n="l_time">સેવા માટે ઉપલબ્ધ સમય</label>
+          <input type="text" id="vTime" placeholder="દા.ત. રવિવારે / સાંજે 5 થી 7">
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="submit-btn wa-btn">
+            <i class="fab fa-whatsapp"></i> <span data-i18n="btn_wa">WhatsApp પર મોકલો</span>
+          </button>
+          <button type="button" onclick="submitVolunteer(event, 'email')" class="submit-btn em-btn">
+            <i class="fas fa-envelope"></i> <span data-i18n="btn_em">Email દ્વારા મોકલો</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const t = {
+      gu: {
+        back: "હોમ પેજ પર જાઓ",
+        title: "સ્વયંસેવક (Volunteer) નોંધણી ફોર્મ",
+        sub: "પરમાર ભરત ફાઉન્ડેશન (Reg: E/177472) ની સેવા ટીમ સાથે જોડાઈને જરૂરિયાતમંદોની મદદમાં સહભાગી બનો.",
+        l_name: "પૂરું નામ *", l_phone: "મોબાઇલ / WhatsApp નંબર *",
+        l_city: "શહેર / ગામ / વિસ્તાર *", l_seva: "કઈ સેવામાં જોડાવા માંગો છો? *",
+        l_time: "સેવા માટે ઉપલબ્ધ સમય", btn_wa: "WhatsApp પર મોકલો", btn_em: "Email દ્વારા મોકલો"
+      },
+      hi: {
+        back: "होम पेज पर जाएं",
+        title: "स्वयंसेवक (Volunteer) पंजीकरण फॉर्म",
+        sub: "परमार भरत फाउंडेशन (Reg: E/177472) की सेवा टीम से जुड़कर ज़रूरतमंदों की मदद करें।",
+        l_name: "पूरा नाम *", l_phone: "मोबाइल / WhatsApp नंबर *",
+        l_city: "शहर / गाँव / क्षेत्र *", l_seva: "किस सेवा से जुड़ना चाहते हैं? *",
+        l_time: "सेवा के लिए उपलब्ध समय", btn_wa: "WhatsApp पर भेजें", btn_em: "Email द्वारा भेजें"
+      },
+      en: {
+        back: "Back to Home",
+        title: "Volunteer Registration Form",
+        sub: "Join Parmar Bharat Foundation (Reg: E/177472) seva team and help people in need.",
+        l_name: "Full Name *", l_phone: "Mobile / WhatsApp Number *",
+        l_city: "City / Village / Area *", l_seva: "Preferred Seva Activity *",
+        l_time: "Available Time", btn_wa: "Send via WhatsApp", btn_em: "Send via Email"
+      }
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[lang][k]) el.textContent = t[lang][k];
+      });
+    }
+
+    function submitVolunteer(e, mode) {
+      e.preventDefault();
+      const form = document.getElementById('volForm');
+      if (!form.reportValidity()) return;
+
+      const name = document.getElementById('vName').value;
+      const phone = document.getElementById('vPhone').value;
+      const city = document.getElementById('vCity').value;
+      const seva = document.getElementById('vType').value;
+      const time = document.getElementById('vTime').value || "ગમે ત્યારે";
+
+      const msg = `નવા સ્વયંસેવક નોંધણી (Parmar Bharat Foundation)\n\n` +
+                  `નામ: ${name}\n` +
+                  `મોબાઇલ: ${phone}\n` +
+                  `વિસ્તાર: ${city}\n` +
+                  `સેવા: ${seva}\n` +
+                  `સમય: ${time}`;
+
+      if (mode === 'wa') {
+        window.open(`https://wa.me/919512457008?text=${encodeURIComponent(msg)}`, '_blank');
+      } else {
+        const subject = `New Volunteer Registration - ${name}`;
+        window.location.href = `mailto:parmarbharatfoundation2026@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+      }
+    }
+  </script>
+</body>
+</html>
