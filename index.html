@@ -8,13 +8,15 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
-      --primary: #e65100;
-      --primary-light: #ff833a;
-      --secondary: #1b5e20;
-      --bg: #fffaf5;
+      --navy: #0f2942;
+      --navy-dark: #091a2b;
+      --teal: #0d9488;
+      --gold: #d97706;
+      --gold-light: #f59e0b;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --text: #222222;
-      --muted: #555555;
+      --text: #1e293b;
+      --muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -23,15 +25,18 @@
       color: var(--text);
       line-height: 1.6;
     }
+
+    /* Navbar */
     header {
       background: #ffffff;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 14px rgba(15, 41, 66, 0.08);
       position: sticky;
       top: 0;
       z-index: 1000;
+      border-bottom: 3px solid var(--gold);
     }
     .nav-container {
-      max-width: 1150px;
+      max-width: 1160px;
       margin: auto;
       padding: 10px 16px;
       display: flex;
@@ -48,61 +53,68 @@
       color: var(--text);
     }
     .brand svg { width: 48px; height: 48px; flex-shrink: 0; }
-    .brand-text h1 { font-size: 1.15rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
-    .brand-text span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .brand-text h1 { font-size: 1.18rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .brand-text span { font-size: 0.78rem; color: var(--teal); font-weight: 700; }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .lang-switcher {
       display: flex;
-      background: #f1f1f1;
+      background: #e2e8f0;
       border-radius: 20px;
       padding: 3px;
     }
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 16px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      color: #444;
-      transition: 0.2s;
+      color: var(--navy);
+      transition: 0.25s;
     }
-    .lang-btn.active { background: var(--primary); color: #fff; }
+    .lang-btn.active { background: var(--navy); color: #fff; }
     .btn-vol {
-      background: var(--secondary);
+      background: var(--teal);
       color: #fff;
       text-decoration: none;
-      padding: 8px 15px;
+      padding: 8px 16px;
       border-radius: 22px;
       font-size: 0.88rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: 0.25s;
     }
+    .btn-vol:hover { background: #0f766e; transform: translateY(-1px); }
 
+    /* Hero Section with Background Image Overlay */
     .hero {
-      background: linear-gradient(135deg, #bf360c 0%, #ef6c00 100%);
+      position: relative;
+      background: linear-gradient(135deg, rgba(9, 26, 43, 0.90) 0%, rgba(15, 41, 66, 0.84) 55%, rgba(13, 148, 136, 0.82) 100%),
+                  url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
       color: #fff;
-      padding: 55px 16px 65px;
+      padding: 70px 16px 85px;
       text-align: center;
     }
     .hero-badge {
       display: inline-block;
-      background: rgba(255,255,255,0.2);
-      padding: 5px 14px;
+      background: rgba(217, 119, 6, 0.25);
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      color: #fde68a;
+      padding: 5px 16px;
       border-radius: 20px;
       font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
     }
-    .hero h2 { font-size: 2rem; font-weight: 800; max-width: 800px; margin: 0 auto 12px; }
-    .hero p { font-size: 1.05rem; max-width: 680px; margin: 0 auto 24px; opacity: 0.95; }
-    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero h2 { font-size: 2.15rem; font-weight: 800; max-width: 820px; margin: 0 auto 14px; letter-spacing: 0.3px; }
+    .hero p { font-size: 1.05rem; max-width: 690px; margin: 0 auto 28px; color: #e2e8f0; }
+    .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn {
-      padding: 12px 24px;
+      padding: 13px 26px;
       border-radius: 30px;
       font-weight: 700;
       text-decoration: none;
@@ -110,36 +122,93 @@
       align-items: center;
       gap: 8px;
       font-size: 0.95rem;
-      transition: 0.2s;
+      transition: 0.25s;
       border: none;
       cursor: pointer;
     }
-    .btn-white { background: #fff; color: var(--primary); }
-    .btn-wa { background: #25D366; color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4); }
+    .btn-gold:hover { background: #b45309; transform: translateY(-2px); }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid #fff; backdrop-filter: blur(4px); }
+    .btn-outline:hover { background: #fff; color: var(--navy); }
 
+    /* Stats Bar */
     .stats-wrap {
-      max-width: 1050px;
-      margin: -35px auto 30px;
+      max-width: 1060px;
+      margin: -42px auto 35px;
       padding: 0 16px;
+      position: relative;
+      z-index: 10;
     }
     .stats-grid {
       background: #fff;
       border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 30px rgba(15, 41, 66, 0.10);
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      padding: 20px;
+      padding: 22px;
       gap: 16px;
       text-align: center;
+      border-bottom: 4px solid var(--teal);
     }
-    .stat-item h3 { font-size: 1.7rem; color: var(--primary); font-weight: 800; }
+    .stat-item h3 { font-size: 1.75rem; color: var(--navy); font-weight: 800; }
     .stat-item p { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
 
-    .section { max-width: 1120px; margin: 45px auto; padding: 0 16px; }
-    .section-title { text-align: center; margin-bottom: 30px; }
-    .section-title h2 { font-size: 1.75rem; color: var(--primary); font-weight: 800; }
-    .section-title p { color: var(--muted); max-width: 650px; margin: 6px auto 0; }
+    /* Sections */
+    .section { max-width: 1140px; margin: 50px auto; padding: 0 16px; }
+    .section-title { text-align: center; margin-bottom: 32px; }
+    .section-title h2 { font-size: 1.85rem; color: var(--navy); font-weight: 800; }
+    .section-title .line { width: 60px; height: 4px; background: var(--gold); margin: 8px auto 10px; border-radius: 2px; }
+    .section-title p { color: var(--muted); max-width: 650px; margin: 0 auto; }
 
+    /* Hover Seva Gallery (Instagram Style) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .gal-item {
+      position: relative;
+      height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 41, 66, 0.12);
+      cursor: pointer;
+    }
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gal-item:hover img {
+      transform: scale(1.12);
+    }
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 26, 43, 0.92) 10%, rgba(9, 26, 43, 0.25) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+      color: #fff;
+      transition: 0.3s ease;
+    }
+    .gal-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      width: fit-content;
+      margin-bottom: 6px;
+    }
+    .gal-overlay h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; }
+    .gal-overlay p { font-size: 0.82rem; color: #cbd5e1; opacity: 0.9; }
+
+    /* Seva Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -148,65 +217,73 @@
     .card {
       background: var(--card);
       border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      border-top: 4px solid var(--primary);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 41, 66, 0.06);
+      border-top: 4px solid var(--navy);
+      transition: 0.25s;
     }
+    .card:hover { transform: translateY(-4px); border-top-color: var(--teal); box-shadow: 0 10px 25px rgba(15, 41, 66, 0.12); }
     .card-icon {
-      width: 48px; height: 48px;
-      background: #fff3e0; color: var(--primary);
+      width: 50px; height: 50px;
+      background: #e0f2fe; color: var(--navy);
       border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
       font-size: 1.4rem; margin-bottom: 14px;
     }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--navy); }
     .card p { font-size: 0.93rem; color: var(--muted); }
 
+    /* Slogans Banner */
     .slogan-box {
-      background: #fff3e0;
-      border-left: 6px solid var(--primary);
+      background: #f1f5f9;
+      border-left: 6px solid var(--navy);
       border-radius: 12px;
       padding: 24px;
       margin: 35px auto;
-      max-width: 900px;
+      max-width: 920px;
     }
     .slogan-box ul { list-style: none; display: grid; gap: 10px; }
-    .slogan-box li { font-size: 1.05rem; font-weight: 700; color: #bf360c; }
-    .slogan-box li i { margin-right: 8px; color: var(--secondary); }
+    .slogan-box li { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .slogan-box li i { margin-right: 8px; color: var(--gold); }
 
+    /* Donation / Yogdan Section */
     .donate-box {
-      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: #fff;
       border-radius: 18px;
-      padding: 32px 22px;
+      padding: 34px 24px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 24px;
       align-items: center;
+      border-bottom: 5px solid var(--gold);
     }
     .donate-options {
       display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0;
     }
     .amt-chip {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.35);
       color: #fff;
       padding: 8px 16px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.2s;
     }
-    .amt-chip:hover { background: #fff; color: var(--secondary); }
+    .amt-chip:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .btn-wa { background: #25D366; color: #fff; }
     .bank-card {
       background: #fff;
       color: var(--text);
-      padding: 20px;
+      padding: 22px;
       border-radius: 14px;
     }
-    .bank-card h4 { color: var(--secondary); margin-bottom: 10px; font-size: 1.1rem; }
-    .bank-card p { font-size: 0.92rem; margin-bottom: 6px; word-break: break-word; }
-    .bank-card a { color: var(--primary); text-decoration: none; font-weight: 700; }
+    .bank-card h4 { color: var(--navy); margin-bottom: 10px; font-size: 1.1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+    .bank-card p { font-size: 0.92rem; margin-bottom: 7px; word-break: break-word; }
+    .bank-card a { color: var(--teal); text-decoration: none; font-weight: 700; }
 
+    /* Social Section */
     .social-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -216,13 +293,16 @@
       display: flex; align-items: center; gap: 15px;
       padding: 18px; border-radius: 14px;
       text-decoration: none; color: #fff; font-weight: 700;
+      transition: 0.2s;
     }
+    .social-card:hover { transform: translateY(-3px); }
     .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
     .fb { background: #1877F2; }
-    .wa { background: #25D366; }
-    .em { background: #d93025; }
+    .wa { background: #16a34a; }
+    .em { background: var(--navy); }
     .social-card i { font-size: 1.9rem; flex-shrink: 0; }
 
+    /* Floating WhatsApp */
     .float-wa {
       position: fixed; bottom: 20px; right: 20px;
       background: #25D366; color: #fff;
@@ -233,12 +313,13 @@
     }
 
     footer {
-      background: #1a1a1a; color: #ccc;
-      text-align: center; padding: 30px 16px; margin-top: 50px;
+      background: var(--navy-dark); color: #cbd5e1;
+      text-align: center; padding: 32px 16px; margin-top: 55px;
       font-size: 0.9rem;
+      border-top: 4px solid var(--gold);
     }
     footer strong { color: #fff; }
-    footer a { color: #ffb74d; text-decoration: none; }
+    footer a { color: #fbbf24; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -247,19 +328,20 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
+        <!-- Royal Navy & Gold Trust SVG Logo -->
         <svg viewBox="0 0 200 200">
           <defs>
-            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ff6b00"/>
-              <stop offset="100%" stop-color="#e65100"/>
+            <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#0f2942"/>
             </linearGradient>
           </defs>
-          <circle cx="100" cy="100" r="95" fill="url(#bgGrad)" stroke="#fff3e0" stroke-width="5"/>
-          <circle cx="100" cy="72" r="28" fill="#ffd54f" opacity="0.9"/>
+          <circle cx="100" cy="100" r="95" fill="url(#navyGrad)" stroke="#d97706" stroke-width="6"/>
+          <circle cx="100" cy="70" r="26" fill="#f59e0b" opacity="0.95"/>
           <path d="M45 125 Q70 155 100 148 Q130 155 155 125 Q135 135 100 132 Q65 135 45 125 Z" fill="#ffffff"/>
-          <path d="M55 110 Q80 135 100 130 Q120 135 145 110 Q125 120 100 118 Q75 120 55 110 Z" fill="#ffe0b2"/>
-          <path d="M100 92 C100 92 84 78 84 68 C84 61 90 57 95 60 C98 62 100 65 100 65 C100 65 102 62 105 60 C110 57 116 61 116 68 C116 78 100 92 100 92 Z" fill="#d32f2f"/>
-          <text x="100" y="176" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">PBF SEVA</text>
+          <path d="M55 110 Q80 135 100 130 Q120 135 145 110 Q125 120 100 118 Q75 120 55 110 Z" fill="#99f6e4"/>
+          <path d="M100 90 C100 90 85 77 85 67 C85 60 91 56 96 59 C98 61 100 64 100 64 C100 64 102 61 104 59 C109 56 115 60 115 67 C115 77 100 90 100 90 Z" fill="#ffffff"/>
+          <text x="100" y="176" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#fbbf24" text-anchor="middle" letter-spacing="2">PBF TRUST</text>
         </svg>
         <div class="brand-text">
           <h1 data-i18n="org_name">પરમાર ભરત ફાઉન્ડેશન</h1>
@@ -287,8 +369,8 @@
     <h2 data-i18n="hero_title">સાથે મળીને જરૂરિયાતમંદોની મદદ કરીએ</h2>
     <p data-i18n="hero_sub">દરેક ભૂખ્યાને ભોજન, ગરીબ બાળકોને શિક્ષણ, શિયાળામાં ગરમ વસ્ત્રો અને અબોલ જીવોની નિઃસ્વાર્થ સેવા — તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.</p>
     <div class="hero-btns">
-      <a href="#yogdan" class="btn btn-white"><i class="fas fa-heart"></i> <span data-i18n="btn_donate">સેવામાં યોગદાન આપો</span></a>
-      <a href="volunteer.html" class="btn btn-wa"><i class="fas fa-user-plus"></i> <span data-i18n="btn_join">સ્વયંસેવક તરીકે જોડાઓ</span></a>
+      <a href="#yogdan" class="btn btn-gold"><i class="fas fa-hand-holding-heart"></i> <span data-i18n="btn_donate">સેવામાં યોગદાન આપો</span></a>
+      <a href="volunteer.html" class="btn btn-outline"><i class="fas fa-user-plus"></i> <span data-i18n="btn_join">સ્વયંસેવક તરીકે જોડાઓ</span></a>
     </div>
   </section>
 
@@ -314,10 +396,58 @@
     </div>
   </div>
 
+  <!-- Instagram Seva Gallery with Hover Effect -->
+  <section class="section">
+    <div class="section-title">
+      <h2 data-i18n="gal_title">સેવા કાર્યોની જીવંત ઝલક</h2>
+      <div class="line"></div>
+      <p data-i18n="gal_sub">ગાંધીનગર અને આસપાસના વિસ્તારોમાં થયેલા માનવતાવાદી સેવા કાર્યો</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" alt="Food Seva">
+        <div class="gal-overlay">
+          <span class="gal-tag" data-i18n="g1_tag">અન્નદાન સેવા</span>
+          <h4 data-i18n="g1_t">જરૂરિયાતમંદ બાળકોને ભોજન</h4>
+          <p data-i18n="g1_d">ભૂખ્યા બાળકોના ચહેરા પર સ્મિત લાવવાનો પ્રયાસ</p>
+        </div>
+      </div>
+
+      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80" alt="Winter Clothes Seva">
+        <div class="gal-overlay">
+          <span class="gal-tag" data-i18n="g2_tag">શિયાળુ રક્ષણ</span>
+          <h4 data-i18n="g2_t">ગરમ વસ્ત્રો અને ધાબળા વિતરણ</h4>
+          <p data-i18n="g2_d">ઠંડી સામે રક્ષણ માટે બાળકોને સ્વેટર અને શાલ</p>
+        </div>
+      </div>
+
+      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Education Seva">
+        <div class="gal-overlay">
+          <span class="gal-tag" data-i18n="g3_tag">શિક્ષણ સહાય</span>
+          <h4 data-i18n="g3_t">બાળકોને ચોપડા અને કિટ વિતરણ</h4>
+          <p data-i18n="g3_d">દરેક બાળક ભણે અને આગળ વધે તેવો સંકલ્પ</p>
+        </div>
+      </div>
+
+      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Tree Plantation">
+        <div class="gal-overlay">
+          <span class="gal-tag" data-i18n="g4_tag">પર્યાવરણ સેવા</span>
+          <h4 data-i18n="g4_t">વૃક્ષારોપણ અને જીવદયા</h4>
+          <p data-i18n="g4_d">પ્રકૃતિ અને અબોલ જીવોની સંભાળ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Seva Activities -->
   <section class="section">
     <div class="section-title">
       <h2 data-i18n="seva_heading">અમારા મુખ્ય સેવા કાર્યો</h2>
+      <div class="line"></div>
       <p data-i18n="seva_desc">પરમાર ભરત ફાઉન્ડેશન દ્વારા સમાજના છેવાડાના માનવી સુધી પહોંચતા સેવા પ્રકલ્પો</p>
     </div>
 
@@ -368,8 +498,8 @@
   <section class="section" id="yogdan">
     <div class="donate-box">
       <div>
-        <h2 style="font-size:1.7rem; margin-bottom:10px;" data-i18n="don_title">સેવા કાર્યમાં તમારું યોગદાન આપો</h2>
-        <p data-i18n="don_desc">તમારા જન્મદિવસ, લગ્નતિથિ કે શુભ પ્રસંગે જરૂરિયાતમંદ બાળકોના ચહેરા પર સ્મિત લાવો. યોગદાન આપ્યા બાદ WhatsApp પર સ્ક્રીનશોટ મોકલો જેથી તમારા નામ સાથે સેવા ફોટો શેર કરી શકાય.</p>
+        <h2 style="font-size:1.75rem; margin-bottom:10px; color:#fbbf24;" data-i18n="don_title">સેવા કાર્યમાં તમારું યોગદાન આપો</h2>
+        <p style="color:#e2e8f0;" data-i18n="don_desc">તમારા જન્મદિવસ, લગ્નતિથિ કે શુભ પ્રસંગે જરૂરિયાતમંદ બાળકોના ચહેરા પર સ્મિત લાવો. યોગદાન આપ્યા બાદ WhatsApp પર સ્ક્રીનશોટ મોકલો જેથી તમારા નામ સાથે સેવા ફોટો શેર કરી શકાય.</p>
         <div class="donate-options">
           <button class="amt-chip" onclick="sendDonateWA('₹251')">₹251 (બાળ ભોજન)</button>
           <button class="amt-chip" onclick="sendDonateWA('₹501')">₹501 (ગરમ ધાબળો)</button>
@@ -382,13 +512,13 @@
       </div>
 
       <div class="bank-card">
-        <h4 data-i18n="bank_head">સત્તાવાર સંસ્થા વિગતો (Official Details)</h4>
+        <h4 data-i18n="bank_head">સત્તાવાર સંસ્થા વિગતો (Official Trust Details)</h4>
         <p><strong>Trust Name:</strong> Parmar Bharat Foundation</p>
         <p><strong>Registration No:</strong> E/177472</p>
         <p><strong>Helpline / WhatsApp:</strong> <a href="tel:+919512457008">+91 95124 57008</a></p>
         <p><strong>Official Email:</strong> <a href="mailto:parmarbharatfoundation2026@gmail.com">parmarbharatfoundation2026@gmail.com</a></p>
         <p><strong>Location:</strong> Gandhinagar, Gujarat</p>
-        <p style="margin-top:10px; font-size:0.85rem; color:#1b5e20; font-weight:700;" data-i18n="bank_note">
+        <p style="margin-top:10px; font-size:0.85rem; color:#0f2942; font-weight:700;" data-i18n="bank_note">
           * યોગદાન માટે UPI / બેંક વિગત મેળવવા સીધો 9512457008 પર સંપર્ક અથવા WhatsApp કરો.
         </p>
       </div>
@@ -399,6 +529,7 @@
   <section class="section">
     <div class="section-title">
       <h2 data-i18n="soc_title">અમારી સાથે જોડાઓ</h2>
+      <div class="line"></div>
       <p data-i18n="soc_sub">રોજિંદા સેવા કાર્યોના લાઈવ વીડિયો, અપડેટ્સ અને સીધો સંપર્ક</p>
     </div>
     <div class="social-grid">
@@ -460,6 +591,12 @@
         stat_fb: "Facebook ફોલોઅર્સ",
         stat_posts: "સેવા કાર્યોની ઝલક",
         stat_help: "24×7 સેવા હેલ્પલાઇન",
+        gal_title: "સેવા કાર્યોની જીવંત ઝલક",
+        gal_sub: "ગાંધીનગર અને આસપાસના વિસ્તારોમાં થયેલા માનવતાવાદી સેવા કાર્યો",
+        g1_tag: "અન્નદાન સેવા", g1_t: "જરૂરિયાતમંદ બાળકોને ભોજન", g1_d: "ભૂખ્યા બાળકોના ચહેરા પર સ્મિત લાવવાનો પ્રયાસ",
+        g2_tag: "શિયાળુ રક્ષણ", g2_t: "ગરમ વસ્ત્રો અને ધાબળા વિતરણ", g2_d: "ઠંડી સામે રક્ષણ માટે બાળકોને સ્વેટર અને શાલ",
+        g3_tag: "શિક્ષણ સહાય", g3_t: "બાળકોને ચોપડા અને કિટ વિતરણ", g3_d: "દરેક બાળક ભણે અને આગળ વધે તેવો સંકલ્પ",
+        g4_tag: "પર્યાવરણ સેવા", g4_t: "વૃક્ષારોપણ અને જીવદયા", g4_d: "પ્રકૃતિ અને અબોલ જીવોની સંભાળ",
         seva_heading: "અમારા મુખ્ય સેવા કાર્યો",
         seva_desc: "પરમાર ભરત ફાઉન્ડેશન દ્વારા સમાજના છેવાડાના માનવી સુધી પહોંચતા સેવા પ્રકલ્પો",
         s1_t: "અન્નદાન મહાદાન",
@@ -480,7 +617,7 @@
         don_title: "સેવા કાર્યમાં તમારું યોગદાન આપો",
         don_desc: "તમારા જન્મદિવસ, લગ્નતિથિ કે શુભ પ્રસંગે જરૂરિયાતમંદ બાળકોના ચહેરા પર સ્મિત લાવો. યોગદાન આપ્યા બાદ WhatsApp પર સ્ક્રીનશોટ મોકલો જેથી તમારા નામ સાથે સેવા ફોટો શેર કરી શકાય.",
         don_wa_btn: "WhatsApp પર યોગદાનની વિગત મોકલો",
-        bank_head: "સત્તાવાર સંસ્થા વિગતો (Official Details)",
+        bank_head: "સત્તાવાર સંસ્થા વિગતો (Official Trust Details)",
         bank_note: "* યોગદાન માટે UPI / બેંક વિગત મેળવવા સીધો 9512457008 પર સંપર્ક અથવા WhatsApp કરો.",
         soc_title: "અમારી સાથે જોડાઓ",
         soc_sub: "રોજિંદા સેવા કાર્યોના લાઈવ વીડિયો, અપડેટ્સ અને સીધો સંપર્ક"
@@ -497,6 +634,12 @@
         stat_fb: "Facebook फॉलोअर्स",
         stat_posts: "सेवा कार्यों की झलक",
         stat_help: "24×7 सेवा हेल्पलाइन",
+        gal_title: "सेवा कार्यों की जीवंत झलक",
+        gal_sub: "गांधीनगर और आसपास के क्षेत्रों में किए गए मानवीय सेवा कार्य",
+        g1_tag: "अन्नदान सेवा", g1_t: "ज़रूरतमंद बच्चों को भोजन", g1_d: "भूखे बच्चों के चेहरे पर मुस्कान लाने का प्रयास",
+        g2_tag: "शीतकालीन सुरक्षा", g2_t: "गर्म कपड़े और कंबल वितरण", g2_d: "ठंड से बचाव के लिए बच्चों को स्वेटर और शॉल",
+        g3_tag: "शिक्षा सहायता", g3_t: "बच्चों को किताबें और किट वितरण", g3_d: "हर बच्चा पढ़े और आगे बढ़े यही संकल्प",
+        g4_tag: "पर्यावरण सेवा", g4_t: "वृक्षारोपण और जीवदया", g4_d: "प्रकृति और बेज़ुबान जीवों की देखभाल",
         seva_heading: "हमारे मुख्य सेवा कार्य",
         seva_desc: "परमार भरत फाउंडेशन द्वारा समाज के अंतिम व्यक्ति तक पहुँचने वाले सेवा प्रकल्प",
         s1_t: "अन्नदान महादान",
@@ -534,6 +677,12 @@
         stat_fb: "Facebook Followers",
         stat_posts: "Seva Activities Shared",
         stat_help: "24×7 Seva Helpline",
+        gal_title: "Glimpses of Ground Seva",
+        gal_sub: "Humanitarian drives conducted across Gandhinagar and nearby villages",
+        g1_tag: "Food Drive", g1_t: "Nutritious Meals for Children", g1_d: "Bringing smiles to underprivileged kids",
+        g2_tag: "Winter Relief", g2_t: "Warm Clothes & Blanket Drive", g2_d: "Protecting street children from winter cold",
+        g3_tag: "Education Aid", g3_t: "Books & School Kits Distribution", g3_d: "Empowering children through education",
+        g4_tag: "Environment", g4_t: "Tree Plantation & Animal Care", g4_d: "Nurturing nature and voiceless lives",
         seva_heading: "Our Core Seva Initiatives",
         seva_desc: "Grassroots humanitarian projects reaching the most vulnerable communities across Gandhinagar & Gujarat",
         s1_t: "Food & Ration Distribution",
