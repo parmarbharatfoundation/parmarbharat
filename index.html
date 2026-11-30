@@ -255,41 +255,22 @@
       margin-bottom: 5px;
     }
 
-    /* Seva Cards */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 4px 16px rgba(15, 41, 66, 0.06);
-      border-top: 4px solid var(--navy);
-    }
-    .card.featured { border-top: 5px solid var(--gold); background: #fffdf7; }
-    .card-icon {
-      width: 48px; height: 48px;
-      background: #e0f2fe; color: var(--navy);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.35rem; margin-bottom: 12px;
-    }
-    .card h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--navy); }
-    .card p { font-size: 0.9rem; color: var(--muted); }
-
-    /* Donation & Bank Details (FIXED OVERFLOW) */
+    /* Donation & Bank Details (STRICT MOBILE FIT - NO OVERFLOW) */
     .donate-box {
       background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: #fff;
       border-radius: 18px;
-      padding: 26px 18px;
+      padding: 24px 14px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 22px;
-      align-items: center;
       border-bottom: 5px solid var(--gold);
+    }
+    @media (min-width: 768px) {
+      .donate-box {
+        grid-template-columns: 1fr 1fr;
+        padding: 32px 24px;
+      }
     }
     .upi-badge {
       background: rgba(13, 148, 136, 0.25);
@@ -315,10 +296,12 @@
     .bank-card {
       background: #fff;
       color: var(--text);
-      padding: 18px 14px;
+      padding: 16px 12px;
       border-radius: 14px;
       border-top: 5px solid var(--gold);
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow: hidden;
     }
     .bank-card h4 { color: var(--navy); margin-bottom: 12px; font-size: 1.05rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
@@ -331,9 +314,9 @@
       padding: 8px 10px;
       border-radius: 8px;
       margin-bottom: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
-    .bank-row span { overflow-wrap: anywhere; }
+    .bank-row span { min-width: 0; overflow-wrap: break-word; word-break: break-word; }
     .copy-btn {
       background: var(--navy);
       color: #fff;
@@ -347,24 +330,32 @@
     }
     .email-wrap {
       margin-top: 8px;
-      font-size: 0.82rem;
-      overflow-wrap: anywhere;
-      word-break: break-all;
+      font-size: 0.78rem;
       background: #f1f5f9;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 8px;
+      line-height: 1.45;
+      max-width: 100%;
     }
-    .email-wrap a { color: var(--teal); text-decoration: none; font-weight: 700; }
+    .email-wrap a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      max-width: 100%;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
 
     /* Comprehensive Trust Inquiry & Seva Form */
     .inquiry-box {
       background: #ffffff;
       border-radius: 18px;
-      padding: 26px 18px;
+      padding: 24px 16px;
       box-shadow: 0 8px 25px rgba(15, 41, 66, 0.08);
       border-top: 5px solid var(--teal);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 24px;
     }
     .inq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -403,7 +394,7 @@
       text-decoration: none; color: #fff; font-weight: 700;
       overflow: hidden;
     }
-    .social-card div { min-width: 0; overflow-wrap: anywhere; }
+    .social-card div { min-width: 0; word-break: break-all; }
     .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
     .fb { background: #1877F2; }
     .wa { background: #16a34a; }
@@ -423,9 +414,9 @@
     footer {
       background: var(--navy-dark); color: #cbd5e1;
       text-align: center; padding: 28px 14px; margin-top: 50px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       border-top: 4px solid var(--gold);
-      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     footer strong { color: #fff; }
     footer a { color: #fbbf24; text-decoration: none; }
@@ -579,12 +570,12 @@
           <button class="amt-chip" onclick="sendSevaWA('જરૂરિયાતમંદ પરિવાર માટે રાશન કિટ સેવા', '₹1,100')">₹1,100 (રાશન કિટ)</button>
           <button class="amt-chip" onclick="sendSevaWA('જન્મદિવસ / શુભ પ્રસંગે મહાસેવા', '₹2,100+')">₹2,100+ (મહાસેવા)</button>
         </div>
-        <button class="btn btn-wa" onclick="sendSevaWA('સામાન્ય સેવા યોગદાન', '')">
+        <button class="btn btn-wa" onclick="openDirectSevaWA()">
           <i class="fab fa-whatsapp"></i> <span data-i18n="don_wa_btn">WhatsApp પર સેવા યોગદાન માટે જોડાઓ</span>
         </button>
       </div>
 
-      <!-- Responsive Bank Details Card (No Overflow on Mobile) -->
+      <!-- Responsive Bank Details Card (Mobile Safe - No Horizontal Overflow) -->
       <div class="bank-card">
         <h4 data-i18n="bank_head">🏦 બેંક ખાતાની સત્તાવાર વિગતો</h4>
         <div class="bank-row">
@@ -605,7 +596,8 @@
         </div>
         <div class="email-wrap">
           <strong>Reg No:</strong> E/177472 • Gandhinagar, Gujarat<br>
-          <strong>Email:</strong> <a href="mailto:parmarbharatfoundation2026@gmail.com">parmarbharatfoundation2026@gmail.com</a>
+          <strong>Email:</strong><br>
+          <a href="mailto:parmarbharatfoundation2026@gmail.com">parmarbharatfoundation2026@gmail.com</a>
         </div>
       </div>
     </div>
@@ -682,7 +674,8 @@
           <small>Parmar Bharat • 15K+</small>
         </div>
       </a>
-      <a href="https://wa.me/919512457008?text=%F0%9F%99%8F%20%E0%AA%9C%E0%AA%AF%20%E0%AA%B9%E0%AA%BF%E0%AA%A8%E0%AB%8D%E0%AA%A6%20Parmar%20Bharat%20Foundation%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%B8%E0%AB%87%E0%AA%B5%E0%AA%BE%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%AF%E0%AA%AE%E0%AA%BE%E0%AA%82%20%E0%AA%9C%E0%AB%8B%E0%AA%A1%E0%AA%BE%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87." target="_blank" class="social-card wa">
+      <!-- Direct WhatsApp Chat with Proper Seva Greeting -->
+      <a href="javascript:void(0)" onclick="openDirectSevaWA()" class="social-card wa">
         <i class="fab fa-whatsapp"></i>
         <div>
           <div>WhatsApp / Call</div>
@@ -699,8 +692,8 @@
     </div>
   </section>
 
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/919512457008?text=%F0%9F%99%8F%20%E0%AA%9C%E0%AA%AF%20%E0%AA%B9%E0%AA%BF%E0%AA%A8%E0%AB%8D%E0%AA%A6%20Parmar%20Bharat%20Foundation%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%B8%E0%AB%87%E0%AA%B5%E0%AA%BE%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%AF%E0%AA%AE%E0%AA%BE%E0%AA%82%20%E0%AA%9C%E0%AB%8B%E0%AA%A1%E0%AA%BE%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87." target="_blank" class="float-wa" aria-label="WhatsApp">
+  <!-- Floating WhatsApp with Proper Seva Greeting -->
+  <a href="javascript:void(0)" onclick="openDirectSevaWA()" class="float-wa" aria-label="WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
 
@@ -859,11 +852,19 @@
       setTimeout(() => btn.textContent = orig, 1500);
     }
 
+    // Direct WhatsApp Button Message (Hi, ame seva karva mangiye chiye...)
+    function openDirectSevaWA() {
+      const msg = `🙏 *જય હિન્દ — Parmar Bharat Foundation*\n\n` +
+                  `Hi, અમે તમારા સેવા કાર્યમાં જોડાવા અને જરૂરિયાતમંદોની સેવા કરવા માંગીએ છીએ.\n` +
+                  `કૃપા કરીને યોગદાન અને આગળની વિગત જણાવશો જી. 🙏`;
+      window.open(`https://wa.me/919512457008?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
     function sendSevaWA(sevaName, amount) {
       const amtLine = amount ? `💰 *સહયોગ રકમ:* ${amount}\n` : "";
       const msg = `🙏 *જય હિન્દ — Parmar Bharat Foundation*\n` +
                   `_(Reg No: E/177472 • Gandhinagar, Gujarat)_\n\n` +
-                  `મારે સંસ્થાના સેવા કાર્યમાં જોડાવું છે અને યોગદાન આપવું છે:\n` +
+                  `Hi, અમે સંસ્થાના સેવા કાર્યમાં જોડાવા અને યોગદાન આપવા માંગીએ છીએ:\n` +
                   `🤝 *સેવા પ્રકલ્પ:* ${sevaName}\n` +
                   amtLine +
                   `🏦 *Account:* 115012618425 | *GPay:* 9512457008\n\n` +
@@ -874,7 +875,7 @@
     function quickInq(text) {
       const msg = `🙏 *જય હિન્દ — Parmar Bharat Foundation*\n` +
                   `_(Reg No: E/177472 • Gandhinagar, Gujarat)_\n\n` +
-                  `📌 *વિષય:* ${text}\n\n` +
+                  `Hi, ${text}\n\n` +
                   `કૃપા કરીને આ સેવા અંગે માર્ગદર્શન આપશો જી. 🙏`;
       window.open(`https://wa.me/919512457008?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -886,8 +887,9 @@
       const topic = document.getElementById('inqTopic').value;
       const details = document.getElementById('inqMsg').value || "ગાંધીનગર";
 
-      const msg = `🙏 *નવી સેવા / પૂછપરછ (Parmar Bharat Foundation)*\n` +
+      const msg = `🙏 *જય હિન્દ — Parmar Bharat Foundation*\n` +
                   `_(Reg No: E/177472 • Gandhinagar, Gujarat)_\n\n` +
+                  `Hi, અમે સેવા કાર્યમાં જોડાવા માંગીએ છીએ:\n` +
                   `👤 *નામ:* ${name}\n` +
                   `📞 *મોબાઇલ નંબર:* ${phone}\n` +
                   `🤝 *સેવા / વિષય:* ${topic}\n` +
