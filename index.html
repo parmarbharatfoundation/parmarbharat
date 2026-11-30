@@ -377,6 +377,45 @@
     .copy-btn:hover { background: var(--teal); }
     .bank-card a { color: var(--teal); text-decoration: none; font-weight: 700; }
 
+    /* Inquiry & Help Request Box */
+    .inquiry-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 30px 24px;
+      box-shadow: 0 8px 25px rgba(15, 41, 66, 0.08);
+      border-top: 5px solid var(--teal);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+    .inq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .inq-chip {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .inq-chip:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .inq-form input, .inq-form select, .inq-form textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    .inq-form input:focus, .inq-form select:focus, .inq-form textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
     /* Social Section */
     .social-grid {
       display: grid;
@@ -418,7 +457,7 @@
 </head>
 <body>
 
-  <!-- Header with Original Logo Image (logo.png) -->
+  <!-- Header -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
@@ -450,11 +489,11 @@
     <p data-i18n="hero_sub">ઝૂંપડપટ્ટીના ભૂખ્યા બાળકોને નિયમિત ભોજન, ગરીબ બાળકોને શિક્ષણ, શિયાળામાં ગરમ વસ્ત્રો અને અબોલ જીવોની નિઃસ્વાર્થ સેવા — તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.</p>
     <div class="hero-btns">
       <a href="#yogdan" class="btn btn-gold"><i class="fas fa-hand-holding-heart"></i> <span data-i18n="btn_donate">સેવામાં યોગદાન આપો</span></a>
-      <a href="volunteer.html" class="btn btn-outline"><i class="fas fa-user-plus"></i> <span data-i18n="btn_join">સ્વયંસેવક તરીકે જોડાઓ</span></a>
+      <a href="#inquiry" class="btn btn-outline"><i class="fas fa-comment-dots"></i> <span data-i18n="btn_inq">પૂછપરછ / મદદ માટે સંપર્ક</span></a>
     </div>
   </section>
 
-  <!-- Stats (Updated Facebook 15K+) -->
+  <!-- Stats -->
   <div class="stats-wrap">
     <div class="stats-grid">
       <div class="stat-item">
@@ -646,6 +685,44 @@
     </div>
   </section>
 
+  <!-- Direct Inquiry & Help Section (WhatsApp Instant Send) -->
+  <section class="section" id="inquiry">
+    <div class="section-title">
+      <h2 data-i18n="inq_title">પૂછપરછ અને મદદ કેન્દ્ર (Inquiry)</h2>
+      <div class="line"></div>
+      <p data-i18n="inq_sub">દાન, જન્મદિવસ ભોજન બુકિંગ, કે કોઈ જરૂરિયાતમંદની મદદ માટે સીધો સંપર્ક કરો</p>
+    </div>
+
+    <div class="inquiry-box">
+      <div>
+        <h3 style="color:var(--navy); margin-bottom:10px;" data-i18n="inq_left_t">ઝડપી WhatsApp પૂછપરછ (1-Click)</h3>
+        <p style="color:var(--muted); font-size:0.95rem;" data-i18n="inq_left_d">નીચેના વિષય પર ક્લિક કરતા જ WhatsApp પર સંસ્થાની સંપૂર્ણ વિગત અને તમારો પ્રશ્ન તૈયાર થઈ જશે:</p>
+        <div class="inq-chips">
+          <button class="inq-chip" onclick="quickInq('જન્મદિવસ / શુભ પ્રસંગે બાળકોને ભોજન કરાવવાની વિગત જોઈએ છે.')">🎂 જન્મદિવસ ભોજન બુકિંગ</button>
+          <button class="inq-chip" onclick="quickInq('ગરમ જેકેટ / કપડાં / રાશન કિટ દાન કરવા માટે સંપર્ક કરવો છે.')">🧥 વસ્ત્ર / રાશન દાન</button>
+          <button class="inq-chip" onclick="quickInq('અમારા વિસ્તારમાં જરૂરિયાતમંદ પરિવાર / બાળકોને મદદની જરૂર છે.')">🆘 મદદ માટે જાણ કરવી છે</button>
+          <button class="inq-chip" onclick="quickInq('Parmar Bharat Foundation ની બેંક અને UPI વિગત મોકલો.')">🏦 બેંક / UPI વિગત</button>
+        </div>
+      </div>
+
+      <form class="inq-form" onsubmit="sendCustomInquiry(event)">
+        <input type="text" id="inqName" required placeholder="તમારું નામ *">
+        <input type="tel" id="inqPhone" required placeholder="તમારો મોબાઇલ નંબર *">
+        <select id="inqTopic">
+          <option value="દાન / યોગદાન પૂછપરછ">દાન / યોગદાન પૂછપરછ</option>
+          <option value="જન્મદિવસ / શુભ પ્રસંગે ભોજન સેવા">જન્મદિવસ / શુભ પ્રસંગે ભોજન સેવા</option>
+          <option value="જરૂરિયાતમંદની મદદ માટે જાણ">જરૂરિયાતમંદની મદદ માટે જાણ</option>
+          <option value="સ્વયંસેવક (Volunteer) બનવા માટે">સ્વયંસેવક (Volunteer) બનવા માટે</option>
+          <option value="અન્ય પૂછપરછ">અન્ય પૂછપરછ</option>
+        </select>
+        <textarea id="inqMsg" rows="3" placeholder="તમારો સંદેશ / વિસ્તાર લખો..."></textarea>
+        <button type="submit" class="btn btn-wa" style="width:100%; justify-content:center;">
+          <i class="fab fa-whatsapp"></i> <span data-i18n="inq_btn">WhatsApp પર પૂછપરછ મોકલો</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
   <!-- Social Media & Contact Integration (Updated FB Link & 15K+) -->
   <section class="section">
     <div class="section-title">
@@ -661,14 +738,14 @@
           <small>@parmarbharat02 • 37.1K+</small>
         </div>
       </a>
-      <a href="https://www.facebook.com/share/17cFBGKyof/" target="_blank" class="social-card fb">
+      <a href="https://www.facebook.com/share/1FpbzEJMdQ/" target="_blank" class="social-card fb">
         <i class="fab fa-facebook"></i>
         <div>
           <div>Facebook</div>
           <small>Parmar Bharat • 15K+</small>
         </div>
       </a>
-      <a href="https://wa.me/919512457008?text=Hi%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20Parmar%20Bharat%20Foundation%20%E0%AA%B8%E0%AA%BE%E0%AA%A5%E0%AB%87%20%E0%AA%B8%E0%AB%87%E0%AA%B5%E0%AA%BE%E0%AA%AE%E0%AA%BE%E0%AA%82%20%E0%AA%9C%E0%AB%8B%E0%AA%A1%E0%AA%BE%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87." target="_blank" class="social-card wa">
+      <a href="https://wa.me/919512457008?text=Hi" target="_blank" class="social-card wa">
         <i class="fab fa-whatsapp"></i>
         <div>
           <div>WhatsApp / Call</div>
@@ -707,7 +784,7 @@
         hero_title: "સાથે મળીને જરૂરિયાતમંદોની મદદ કરીએ",
         hero_sub: "ઝૂંપડપટ્ટીના ભૂખ્યા બાળકોને નિયમિત ભોજન, ગરીબ બાળકોને શિક્ષણ, શિયાળામાં ગરમ વસ્ત્રો અને અબોલ જીવોની નિઃસ્વાર્થ સેવા — તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.",
         btn_donate: "સેવામાં યોગદાન આપો",
-        btn_join: "સ્વયંસેવક તરીકે જોડાઓ",
+        btn_inq: "પૂછપરછ / મદદ માટે સંપર્ક",
         stat_ig: "Instagram સેવા પરિવાર",
         stat_fb: "Facebook ફોલોઅર્સ",
         stat_posts: "સેવા કાર્યોની ઝલક",
@@ -747,6 +824,11 @@
         don_desc: "તમારી એક નાની મદદ ગરીબ બાળકોના ચહેરા પર ખુશી લાવશે. GPay / PhonePe અથવા નીચે આપેલા સત્તાવાર બેંક ખાતામાં યોગદાન આપ્યા બાદ WhatsApp પર સ્ક્રીનશોટ મોકલો.",
         don_wa_btn: "WhatsApp પર સ્ક્રીનશોટ / વિગત મોકલો",
         bank_head: "🏦 બેંક ખાતાની સત્તાવાર વિગતો (Bank Details)",
+        inq_title: "પૂછપરછ અને મદદ કેન્દ્ર (Inquiry)",
+        inq_sub: "દાન, જન્મદિવસ ભોજન બુકિંગ, કે કોઈ જરૂરિયાતમંદની મદદ માટે સીધો સંપર્ક કરો",
+        inq_left_t: "ઝડપી WhatsApp પૂછપરછ (1-Click)",
+        inq_left_d: "નીચેના વિષય પર ક્લિક કરતા જ WhatsApp પર સંસ્થાની સંપૂર્ણ વિગત અને તમારો પ્રશ્ન તૈયાર થઈ જશે:",
+        inq_btn: "WhatsApp પર પૂછપરછ મોકલો",
         soc_title: "અમારી સાથે જોડાઓ",
         soc_sub: "રોજિંદા સેવા કાર્યોના લાઈવ વીડિયો, અપડેટ્સ અને સીધો સંપર્ક"
       },
@@ -757,14 +839,14 @@
         hero_title: "साथ मिलकर ज़रूरतमंदों की मदद करें",
         hero_sub: "झुग्गी-बस्ती के भूखे बच्चों को नियमित भोजन, गरीब बच्चों को शिक्षा, सर्दियों में गर्म कपड़े और बेज़ुबान जीवों की निःस्वार्थ सेवा — आपका एक छोटा सहयोग किसी का जीवन बदल सकता है।",
         btn_donate: "सेवा में योगदान दें",
-        btn_join: "स्वयंसेवक बनें",
+        btn_inq: "पूछताछ / मदद के लिए संपर्क",
         stat_ig: "Instagram सेवा परिवार",
         stat_fb: "Facebook फॉलोअर्स",
         stat_posts: "सेवा कार्यों की झलक",
         stat_help: "24×7 सेवा हेल्पलाइन",
         hl_tag: "🍛 हमारा मुख्य सेवा अभियान • अन्नदान महादान",
         hl_title: "झुग्गी-बस्ती के गरीब बच्चों को नियमित पौष्टिक भोजन",
-        hl_desc: "गांधीनगर और आसपास की झुग्गी-बस्तियों में रहने वाले भूखे बच्चों को हमारी टीम द्वारा हर सप्ताह प्रेम से गर्म और पौष्टिक भोजन कराया जाता है। अपने जन्मदिन या शुभ अवसर पर बच्चों को भोजन कराएं।",
+        hl_desc: "गांधीनगर और आसपास की झुग्गी-बस्तियों में रहने वाले भूखे बच्चों को हमारी टीम द्वारा हर सप्ताह प्रेम से गर्म और पौष्टिक भोजन कराया जाता है।",
         hl_btn: "बच्चों के भोजन में सहयोग दें",
         camp_tag: "❄️ चालू शीतकालीन सेवा अभियान",
         camp_title: "इस सर्दी में कोई बच्चा ठंड से न कांपे...!",
@@ -797,6 +879,11 @@
         don_desc: "आपकी एक छोटी सी मदद गरीब बच्चों के चेहरे पर मुस्कान लाएगी। GPay / PhonePe या नीचे दिए गए आधिकारिक बैंक खाते में योगदान के बाद WhatsApp पर स्क्रीनशॉट भेजें।",
         don_wa_btn: "WhatsApp पर स्क्रीनशॉट / विवरण भेजें",
         bank_head: "🏦 बैंक खाते का आधिकारिक विवरण (Bank Details)",
+        inq_title: "पूछताछ और सहायता केंद्र (Inquiry)",
+        inq_sub: "दान, जन्मदिन भोजन बुकिंग या किसी ज़रूरतमंद की मदद के लिए सीधा संपर्क करें",
+        inq_left_t: "त्वरित WhatsApp पूछताछ (1-Click)",
+        inq_left_d: "नीचे दिए गए विषय पर क्लिक करते ही WhatsApp पर आपका संदेश तैयार हो जाएगा:",
+        inq_btn: "WhatsApp पर पूछताछ भेजें",
         soc_title: "हमसे जुड़ें",
         soc_sub: "दैनिक सेवा कार्यों के लाइव वीडियो, अपडेट और सीधा संपर्क"
       },
@@ -807,7 +894,7 @@
         hero_title: "Together Let's Help Those in Need",
         hero_sub: "Regular nutritious meals for slum children, education for underprivileged kids, winter clothes for the needy, and selfless care for voiceless animals — your small contribution can change a life.",
         btn_donate: "Contribute to Seva",
-        btn_join: "Become a Volunteer",
+        btn_inq: "Inquiry / Request Help",
         stat_ig: "Instagram Seva Family",
         stat_fb: "Facebook Followers",
         stat_posts: "Seva Activities Shared",
@@ -847,6 +934,11 @@
         don_desc: "Your small help will bring smiles to underprivileged children. Contribute via GPay / PhonePe or the official bank account below and share the screenshot on WhatsApp.",
         don_wa_btn: "Send Screenshot / Details on WhatsApp",
         bank_head: "🏦 Official Bank Account Details",
+        inq_title: "Inquiry & Help Desk",
+        inq_sub: "Contact directly for donations, birthday meal sponsorship, or reporting someone in need",
+        inq_left_t: "Quick WhatsApp Inquiry (1-Click)",
+        inq_left_d: "Tap any topic below to send an instant message on WhatsApp:",
+        inq_btn: "Send Inquiry on WhatsApp",
         soc_title: "Connect With Us",
         soc_sub: "Watch daily ground-level seva reels, community updates, and direct contact"
       }
@@ -873,6 +965,27 @@
       const msg = amount
         ? `Hi, મારે Parmar Bharat Foundation ના સેવા કાર્યમાં ${amount} નું યોગદાન આપવું છે.`
         : `Hi, મેં Parmar Bharat Foundation ના સેવા કાર્યમાં યોગદાન આપ્યું છે (Account: 115012618425).`;
+      window.open(`https://wa.me/919512457008?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function quickInq(text) {
+      const msg = `🙏 જય હિન્દ Parmar Bharat Foundation,\n${text}`;
+      window.open(`https://wa.me/919512457008?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function sendCustomInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value;
+      const phone = document.getElementById('inqPhone').value;
+      const topic = document.getElementById('inqTopic').value;
+      const details = document.getElementById('inqMsg').value || "-";
+
+      const msg = `*નવી પૂછપરછ / Inquiry (Parmar Bharat Foundation)*\n\n` +
+                  `👤 *નામ:* ${name}\n` +
+                  `📞 *મોબાઇલ:* ${phone}\n` +
+                  `📌 *વિષય:* ${topic}\n` +
+                  `📝 *વિગત:* ${details}`;
+
       window.open(`https://wa.me/919512457008?text=${encodeURIComponent(msg)}`, '_blank');
     }
   </script>
