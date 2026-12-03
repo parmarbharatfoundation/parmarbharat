@@ -3,55 +3,177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volunteer Registration | Parmar Bharat Foundation</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Volunteer ID Card | Parmar Bharat Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
-    :root { --navy: #0f2942; --teal: #0d9488; --gold: #d97706; --bg: #f8fafc; }
+    :root { --navy: #0f2942; --navy-dark: #091a2b; --teal: #0d9488; --gold: #d97706; --bg: #f8fafc; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Poppins', sans-serif;
       background: var(--bg); color: #1e293b;
     }
     header {
-      background: #fff; padding: 10px 16px;
+      background: #fff; padding: 10px 14px;
       box-shadow: 0 2px 10px rgba(15, 41, 66, 0.08);
       border-bottom: 3px solid var(--gold);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 800; }
-    .brand img { width: 54px; height: 54px; object-fit: cover; transform: scale(1.12); border-radius: 50%; }
-    .back-link { text-decoration: none; color: var(--navy); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; }
-    .lang-switcher { display: flex; background: #e2e8f0; border-radius: 20px; padding: 3px; }
-    .lang-btn { border: none; background: transparent; padding: 5px 11px; border-radius: 16px; font-weight: 700; cursor: pointer; font-size: 0.82rem; color: var(--navy); }
-    .lang-btn.active { background: var(--navy); color: #fff; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1rem; }
+    .brand img { width: 52px; height: 52px; object-fit: cover; transform: scale(1.12); border-radius: 50%; }
+    .back-link { text-decoration: none; color: var(--navy); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; }
 
-    .container { max-width: 640px; margin: 30px auto; padding: 0 16px; }
+    .main-wrap {
+      max-width: 1050px;
+      margin: 28px auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+      align-items: start;
+    }
+
     .form-card {
-      background: #fff; padding: 26px 20px; border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(15, 41, 66, 0.09); border-top: 5px solid var(--teal);
+      background: #fff; padding: 24px 18px; border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(15, 41, 66, 0.08); border-top: 5px solid var(--teal);
     }
-    .form-card h2 { color: var(--navy); font-size: 1.5rem; margin-bottom: 6px; }
-    .form-card p { color: #64748b; font-size: 0.92rem; margin-bottom: 20px; }
+    .form-card h2 { color: var(--navy); font-size: 1.4rem; margin-bottom: 4px; }
+    .form-card p { color: #64748b; font-size: 0.88rem; margin-bottom: 18px; }
 
-    .group { margin-bottom: 14px; }
-    label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.9rem; color: var(--navy); }
-    input, select, textarea {
-      width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px;
-      font-family: inherit; font-size: 0.94rem;
+    .group { margin-bottom: 13px; }
+    label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.86rem; color: var(--navy); }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-family: inherit; font-size: 0.92rem;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); }
+    input:focus, select:focus { outline: none; border-color: var(--teal); }
 
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    @media(max-width: 480px) { .btn-row { grid-template-columns: 1fr; } }
-
-    .submit-btn {
-      width: 100%; color: #fff; border: none; padding: 13px;
-      border-radius: 30px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+    /* Official Volunteer ID Card Design */
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .wa-btn { background: #25D366; }
-    .em-btn { background: var(--navy); }
+    .id-card {
+      width: 330px;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(15, 41, 66, 0.18);
+      border: 2px solid var(--gold);
+      position: relative;
+    }
+    .id-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 16px 14px 36px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .id-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .id-header-top img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff;
+      object-fit: cover;
+      transform: scale(1.1);
+    }
+    .id-header h3 { font-size: 1.02rem; font-weight: 800; color: #fbbf24; line-height: 1.2; text-align: left; }
+    .id-header span { font-size: 0.7rem; color: #cbd5e1; display: block; text-align: left; }
+    .id-role-pill {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.8px;
+      margin-top: 6px;
+    }
+
+    .id-photo-box {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      margin: -30px auto 10px;
+      border: 4px solid #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .id-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .id-body {
+      padding: 4px 18px 16px;
+      text-align: center;
+    }
+    .id-name {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .id-idno {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .id-details {
+      text-align: left;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      border: 1px solid #e2e8f0;
+    }
+    .id-details p { margin-bottom: 5px; color: #334155; }
+    .id-details p:last-child { margin-bottom: 0; }
+    .id-details strong { color: var(--navy); }
+
+    .id-footer {
+      background: var(--navy);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      text-align: center;
+    }
+
+    .action-btns {
+      width: 330px;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      width: 100%;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 30px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-dl { background: var(--navy); }
+    .btn-wa { background: #25D366; }
   </style>
 </head>
 <body>
@@ -61,138 +183,176 @@
       <img src="logo.png" alt="Logo">
       <span>પરમાર ભરત ફાઉન્ડેશન</span>
     </a>
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> <span data-i18n="back">હોમ પેજ</span></a>
-      <div class="lang-switcher">
-        <button class="lang-btn active" onclick="setLang('gu', this)">ગુજરાતી</button>
-        <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
-        <button class="lang-btn" onclick="setLang('en', this)">English</button>
-      </div>
-    </div>
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> હોમ પેજ પર જાઓ</a>
   </header>
 
-  <div class="container">
+  <div class="main-wrap">
+    <!-- Left: Form -->
     <div class="form-card">
-      <h2 data-i18n="title">સ્વયંસેવક (Volunteer) નોંધણી ફોર્મ</h2>
-      <p data-i18n="sub">પરમાર ભરત ફાઉન્ડેશન (Reg: E/177472) ની સેવા ટીમ સાથે જોડાઈને ઝૂંપડપટ્ટીના બાળકો અને જરૂરિયાતમંદોની ગ્રાઉન્ડ સેવામાં સહભાગી બનો.</p>
+      <h2>🪪 વોલેન્ટિયર ID કાર્ડ બનાવો</h2>
+      <p>તમારી વિગત અને ફોટો અપલોડ કરો — બાજુમાં તમારું ઓફિશિયલ Volunteer ID Card તૈયાર થઈ જશે.</p>
 
-      <form id="volForm" onsubmit="submitVolunteer(event, 'wa')">
-        <div class="group">
-          <label data-i18n="l_name">પૂરું નામ *</label>
-          <input type="text" id="vName" required placeholder="દા.ત. રાહુલભાઈ પટેલ">
+      <div class="group">
+        <label>તમારો ફોટો અપલોડ કરો (Photo) *</label>
+        <input type="file" id="vPhotoInput" accept="image/*" onchange="loadPhoto(event)">
+      </div>
+
+      <div class="group">
+        <label>પૂરું નામ *</label>
+        <input type="text" id="vName" placeholder="દા.ત. રાજેશભાઈ પટેલ" oninput="updateCard()">
+      </div>
+
+      <div class="group">
+        <label>મોબાઇલ / WhatsApp નંબર (10 અંક) *</label>
+        <input type="tel" id="vPhone" maxlength="10" placeholder="9876543210" oninput="updateCard()">
+      </div>
+
+      <div class="group">
+        <label>શહેર / ગામ / વિસ્તાર *</label>
+        <input type="text" id="vCity" placeholder="દા.ત. ગાંધીનગર, ગુજરાત" oninput="updateCard()">
+      </div>
+
+      <div class="group">
+        <label>બ્લડ ગ્રુપ (Blood Group)</label>
+        <select id="vBlood" onchange="updateCard()">
+          <option value="O+">O+</option>
+          <option value="A+">A+</option>
+          <option value="B+">B+</option>
+          <option value="AB+">AB+</option>
+          <option value="O-">O-</option>
+          <option value="A-">A-</option>
+          <option value="B-">B-</option>
+          <option value="AB-">AB-</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label>સેવા વિભાગ (Seva Department) *</label>
+        <select id="vSeva" onchange="updateCard()">
+          <option value="અન્નદાન & બાળ ભોજન સેવા">અન્નદાન & બાળ ભોજન સેવા</option>
+          <option value="શિયાળુ જેકેટ & વસ્ત્ર વિતરણ">શિયાળુ જેકેટ & વસ્ત્ર વિતરણ</option>
+          <option value="બાળ શિક્ષણ & સંભાળ સેવા">બાળ શિક્ષણ & સંભાળ સેવા</option>
+          <option value="તમામ ગ્રાઉન્ડ સેવા કાર્યો">તમામ ગ્રાઉન્ડ સેવા કાર્યો</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Right: Live ID Card Preview & Download -->
+    <div class="preview-wrap">
+      <div class="id-card" id="volunteerCard">
+        <div class="id-header">
+          <div class="id-header-top">
+            <img src="logo.png" alt="Logo">
+            <div>
+              <h3>PARMAR BHARAT FOUNDATION</h3>
+              <span>Reg No: E/177472 • Gandhinagar, Gujarat</span>
+            </div>
+          </div>
+          <div class="id-role-pill">OFFICIAL SEVA VOLUNTEER</div>
         </div>
 
-        <div class="group">
-          <label data-i18n="l_phone">મોબાઇલ / WhatsApp નંબર (10 અંક) *</label>
-          <input type="tel" id="vPhone" required maxlength="10" pattern="[0-9]{10}" title="10 અંકનો મોબાઇલ નંબર નાખો" placeholder="9876543210">
+        <div class="id-photo-box">
+          <img id="cardPhoto" src="logo.png" alt="Volunteer Photo">
         </div>
 
-        <div class="group">
-          <label data-i18n="l_age">ઉંમર / વ્યવસાય (વિદ્યાર્થી / જોબ / બિઝનેસ)</label>
-          <input type="text" id="vRole" placeholder="દા.ત. 22 વર્ષ - કોલેજ વિદ્યાર્થી">
+        <div class="id-body">
+          <div class="id-name" id="cardName">તમારું નામ અહીં આવશે</div>
+          <div class="id-idno" id="cardId">ID No: PBF-2026-108</div>
+
+          <div class="id-details">
+            <p><strong>📞 મોબાઇલ:</strong> <span id="cardPhone">+91 98765 43210</span></p>
+            <p><strong>📍 વિસ્તાર:</strong> <span id="cardCity">ગાંધીનગર, ગુજરાત</span></p>
+            <p><strong>🩸 બ્લડ ગ્રુપ:</strong> <span id="cardBlood">O+</span></p>
+            <p><strong>🤝 સેવા:</strong> <span id="cardSeva">અન્નદાન & બાળ ભોજન સેવા</span></p>
+          </div>
         </div>
 
-        <div class="group">
-          <label data-i18n="l_city">શહેર / ગામ / વિસ્તાર *</label>
-          <input type="text" id="vCity" required placeholder="દા.ત. ગાંધીનગર / સરગાસણ">
+        <div class="id-footer">
+          “સેવા પરમો ધર્મ 🙏” • Helpline: 9512457008
         </div>
+      </div>
 
-        <div class="group">
-          <label data-i18n="l_seva">કઈ સેવામાં જોડાવા માંગો છો? *</label>
-          <select id="vType">
-            <option value="ઝૂંપડપટ્ટીના બાળકોને ભોજન વિતરણ સેવા">ઝૂંપડપટ્ટીના બાળકોને ભોજન વિતરણ સેવા</option>
-            <option value="શિયાળુ જેકેટ, ધાબળા અને ચપ્પલ વિતરણ">શિયાળુ જેકેટ, ધાબળા અને ચપ્પલ વિતરણ</option>
-            <option value="બાળ શિક્ષણ અને ચોપડા વિતરણ">બાળ શિક્ષણ અને ચોપડા વિતરણ</option>
-            <option value="મેડિકલ / બ્લડ ડોનેશન ઇમરજન્સી સેવા">મેડિકલ / બ્લડ ડોનેશન ઇમરજન્સી સેવા</option>
-            <option value="તમામ ગ્રાઉન્ડ સેવા કાર્યો">તમામ ગ્રાઉન્ડ સેવા કાર્યો</option>
-          </select>
-        </div>
-
-        <div class="group">
-          <label data-i18n="l_time">સેવા માટે ઉપલબ્ધ સમય</label>
-          <input type="text" id="vTime" placeholder="દા.ત. રવિવારે / સાંજે 5 થી 7">
-        </div>
-
-        <div class="btn-row">
-          <button type="submit" class="submit-btn wa-btn">
-            <i class="fab fa-whatsapp"></i> <span data-i18n="btn_wa">WhatsApp પર મોકલો</span>
-          </button>
-          <button type="button" onclick="submitVolunteer(event, 'email')" class="submit-btn em-btn">
-            <i class="fas fa-envelope"></i> <span data-i18n="btn_em">Email દ્વારા મોકલો</span>
-          </button>
-        </div>
-      </form>
+      <div class="action-btns">
+        <button class="btn btn-dl" onclick="downloadIDCard()">
+          <i class="fas fa-download"></i> ID કાર્ડ ડાઉનલોડ કરો (Download PNG)
+        </button>
+        <button class="btn btn-wa" onclick="sendVolunteerWA()">
+          <i class="fab fa-whatsapp"></i> WhatsApp પર સેવા ટીમમાં જોડાઓ
+        </button>
+      </div>
     </div>
   </div>
 
   <script>
-    const t = {
-      gu: {
-        back: "હોમ પેજ",
-        title: "સ્વયંસેવક (Volunteer) નોંધણી ફોર્મ",
-        sub: "પરમાર ભરત ફાઉન્ડેશન (Reg: E/177472) ની સેવા ટીમ સાથે જોડાઈને ઝૂંપડપટ્ટીના બાળકો અને જરૂરિયાતમંદોની ગ્રાઉન્ડ સેવામાં સહભાગી બનો.",
-        l_name: "પૂરું નામ *", l_phone: "મોબાઇલ / WhatsApp નંબર (10 અંક) *",
-        l_age: "ઉંમર / વ્યવસાય (વિદ્યાર્થી / જોબ / બિઝનેસ)",
-        l_city: "શહેર / ગામ / વિસ્તાર *", l_seva: "કઈ સેવામાં જોડાવા માંગો છો? *",
-        l_time: "સેવા માટે ઉપલબ્ધ સમય", btn_wa: "WhatsApp પર મોકલો", btn_em: "Email દ્વારા મોકલો"
-      },
-      hi: {
-        back: "होम पेज",
-        title: "स्वयंसेवक (Volunteer) पंजीकरण फॉर्म",
-        sub: "परमार भरत फाउंडेशन (Reg: E/177472) की सेवा टीम से जुड़कर झुग्गी-बस्ती के बच्चों और ज़रूरतमंदों की ग्राउंड सेवा में सहभागी बनें।",
-        l_name: "पूरा नाम *", l_phone: "मोबाइल / WhatsApp नंबर (10 अंक) *",
-        l_age: "आयु / व्यवसाय (छात्र / जॉब / बिजनेस)",
-        l_city: "शहर / गाँव / क्षेत्र *", l_seva: "किस सेवा से जुड़ना चाहते हैं? *",
-        l_time: "सेवा के लिए उपलब्ध समय", btn_wa: "WhatsApp पर भेजें", btn_em: "Email द्वारा भेजें"
-      },
-      en: {
-        back: "Home",
-        title: "Volunteer Registration Form",
-        sub: "Join Parmar Bharat Foundation (Reg: E/177472) seva team and actively serve slum children and families in need.",
-        l_name: "Full Name *", l_phone: "Mobile / WhatsApp Number (10 Digits) *",
-        l_age: "Age / Occupation (Student / Job / Business)",
-        l_city: "City / Village / Area *", l_seva: "Preferred Seva Activity *",
-        l_time: "Available Time", btn_wa: "Send via WhatsApp", btn_em: "Send via Email"
-      }
-    };
+    // Generate random ID number
+    const randNum = Math.floor(100 + Math.random() * 899);
+    document.getElementById('cardId').textContent = `ID No: PBF-2026-${randNum}`;
 
-    function setLang(lang, btn) {
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (t[lang][k]) el.textContent = t[lang][k];
+    function loadPhoto(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('cardPhoto').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function updateCard() {
+      const name = document.getElementById('vName').value.trim();
+      const phone = document.getElementById('vPhone').value.trim();
+      const city = document.getElementById('vCity').value.trim();
+      const blood = document.getElementById('vBlood').value;
+      const seva = document.getElementById('vSeva').value;
+
+      document.getElementById('cardName').textContent = name || "તમારું નામ અહીં આવશે";
+      document.getElementById('cardPhone').textContent = phone ? `+91 ${phone}` : "+91 98765 43210";
+      document.getElementById('cardCity').textContent = city || "ગાંધીનગર, ગુજરાત";
+      document.getElementById('cardBlood').textContent = blood;
+      document.getElementById('cardSeva').textContent = seva;
+    }
+
+    function downloadIDCard() {
+      const name = document.getElementById('vName').value.trim();
+      if (!name) {
+        alert("કૃપા કરીને પહેલા તમારું નામ લખો!");
+        return;
+      }
+      const card = document.getElementById('volunteerCard');
+      html2canvas(card, { scale: 2, useCORS: true }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `PBF-Volunteer-${name.replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
       });
     }
 
-    function submitVolunteer(e, mode) {
-      e.preventDefault();
-      const form = document.getElementById('volForm');
-      if (!form.reportValidity()) return;
-
+    function sendVolunteerWA() {
       const name = document.getElementById('vName').value.trim();
       const phone = document.getElementById('vPhone').value.trim();
-      const role = document.getElementById('vRole').value.trim() || "-";
-      const city = document.getElementById('vCity').value.trim();
-      const seva = document.getElementById('vType').value;
-      const time = document.getElementById('vTime').value.trim() || "ગમે ત્યારે";
+      const city = document.getElementById('vCity').value.trim() || "ગાંધીનગર";
+      const blood = document.getElementById('vBlood').value;
+      const seva = document.getElementById('vSeva').value;
+      const idNo = document.getElementById('cardId').textContent;
 
-      const msg = `🙏 *નવા સ્વયંસેવક નોંધણી (Parmar Bharat Foundation)*\n` +
+      if (!name || phone.length !== 10) {
+        alert("કૃપા કરીને તમારું નામ અને 10 અંકનો મોબાઇલ નંબર નાખો!");
+        return;
+      }
+
+      const msg = `🙏 *જય હિન્દ — Parmar Bharat Foundation*\n` +
                   `_(Reg No: E/177472 • Gandhinagar, Gujarat)_\n\n` +
+                  `મેં મારું *Official Volunteer ID Card* બનાવ્યું છે અને સેવા ટીમમાં જોડાવા માંગું છું:\n` +
+                  `🪪 *${idNo}*\n` +
                   `👤 *નામ:* ${name}\n` +
                   `📞 *મોબાઇલ:* ${phone}\n` +
-                  `🎓 *ઉંમર / વ્યવસાય:* ${role}\n` +
                   `📍 *વિસ્તાર:* ${city}\n` +
-                  `🤝 *સેવા:* ${seva}\n` +
-                  `⏰ *સમય:* ${time}\n\n` +
-                  `સેવા પરમો ધર્મ 🙏 — હું સેવા ટીમમાં જોડાવા માંગું છું.`;
+                  `🩸 *બ્લડ ગ્રુપ:* ${blood}\n` +
+                  `🤝 *સેવા:* ${seva}\n\n` +
+                  `સેવા પરમો ધર્મ 🙏 — હું મારું ID કાર્ડ પણ અહીં શેર કરું છું.`;
 
-      if (mode === 'wa') {
-        window.location.href = `https://api.whatsapp.com/send?phone=919512457008&text=${encodeURIComponent(msg)}`;
-      } else {
-        const subject = `New Volunteer Registration - ${name}`;
-        window.location.href = `mailto:parmarbharatfoundation2026@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-      }
+      window.location.href = `https://api.whatsapp.com/send?phone=919512457008&text=${encodeURIComponent(msg)}`;
     }
   </script>
 </body>
