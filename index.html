@@ -114,8 +114,7 @@
     .hero {
       position: relative;
       background: linear-gradient(135deg, rgba(9, 26, 43, 0.90) 0%, rgba(15, 41, 66, 0.85) 55%, rgba(13, 148, 136, 0.82) 100%),
-                  url('seva1.jpg') center/cover no-repeat,
-                  url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+                  url('3.jpeg') center/cover no-repeat;
       color: #fff;
       padding: 60px 16px 78px;
       text-align: center;
@@ -226,7 +225,7 @@
     }
     .food-highlight h3 { color: var(--navy); font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
     .food-highlight p { color: #1e293b; font-size: 0.94rem; margin-bottom: 14px; }
-    .hl-img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .hl-img { width: 100%; height: 260px; object-fit: cover; object-position: top; border-radius: 14px; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
 
     /* Sections */
     .section { max-width: 1140px; margin: 45px auto; padding: 0 14px; }
@@ -235,15 +234,15 @@
     .section-title .line { width: 60px; height: 4px; background: var(--gold); margin: 8px auto 10px; border-radius: 2px; }
     .section-title p { color: var(--muted); max-width: 650px; margin: 0 auto; font-size: 0.94rem; }
 
-    /* Professional Hover Seva Gallery (8 Real Photos) */
+    /* Professional Hover Seva Gallery (All 10 Real Photos) */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
     }
     .gal-item {
       position: relative;
-      height: 280px;
+      height: 295px;
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 6px 18px rgba(15, 41, 66, 0.14);
@@ -259,17 +258,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       transition: transform 0.6s ease;
     }
-    .gal-item:hover img { transform: scale(1.12); }
+    .gal-item:hover img { transform: scale(1.1); }
     .gal-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(9, 26, 43, 0.95) 18%, rgba(9, 26, 43, 0.35) 60%, transparent 100%);
+      background: linear-gradient(to top, rgba(9, 26, 43, 0.95) 18%, rgba(9, 26, 43, 0.3) 60%, transparent 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 16px;
+      padding: 15px;
       color: #fff;
       transition: background 0.3s ease;
     }
@@ -279,18 +279,18 @@
     .gal-tag {
       background: var(--gold);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 12px;
       width: fit-content;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
-    .gal-overlay h4 { font-size: 1.04rem; margin-bottom: 4px; font-weight: 800; }
-    .gal-overlay p { font-size: 0.82rem; color: #e2e8f0; line-height: 1.4; }
+    .gal-overlay h4 { font-size: 1rem; margin-bottom: 3px; font-weight: 800; }
+    .gal-overlay p { font-size: 0.8rem; color: #e2e8f0; line-height: 1.4; }
     .gal-action {
-      margin-top: 8px;
-      font-size: 0.78rem;
+      margin-top: 7px;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #fde68a;
       opacity: 0;
@@ -585,11 +585,11 @@
           <i class="fas fa-utensils"></i> <span data-i18n="hl_btn">બાળકોના ભોજનમાં જોડાઓ</span>
         </a>
       </div>
-      <img src="seva1.jpg" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80'" alt="Slum Children Food Distribution" class="hl-img">
+      <img src="3.jpeg" alt="Slum Children Food Distribution" class="hl-img">
     </div>
   </div>
 
-  <!-- Seva-Wise Real Photo Gallery with Hover Effect -->
+  <!-- Seva-Wise Real Photo Gallery (1.jpeg to 10.jpeg) -->
   <section class="section">
     <div class="section-title">
       <h2 data-i18n="gal_title">સેવા કાર્યોની જીવંત ઝલક (Real Ground Seva)</h2>
@@ -598,9 +598,9 @@
     </div>
 
     <div class="gallery-grid">
-      <!-- 1. Meal Thali Distribution -->
+      <!-- 3.jpeg: Bharatbhai serving meal thali -->
       <div class="gal-item" onclick="sendSevaWA('ઝૂંપડપટ્ટીના બાળકોને ગરમ થાળી ભોજન સેવા', '')">
-        <img src="seva1.jpg" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80'" alt="Meal Thali Seva">
+        <img src="3.jpeg" alt="Meal Thali Seva">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g1_tag">અન્નદાન મહાદાન</span>
           <h4 data-i18n="g1_t">બાળકોને ગરમ થાળી ભોજન વિતરણ</h4>
@@ -609,9 +609,9 @@
         </div>
       </div>
 
-      <!-- 2. Seva Rath Food Drive -->
+      <!-- 4.jpeg: Seva Rath food drive -->
       <div class="gal-item" onclick="sendSevaWA('સેવા રથ દ્વારા રોટલી-શાક-ભાત ભોજન સેવા', '')">
-        <img src="seva2.jpg" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80'" alt="Seva Rath Food">
+        <img src="4.jpeg" alt="Seva Rath Food">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g2_tag">સેવા રથ અભિયાન</span>
           <h4 data-i18n="g2_t">ઝૂંપડપટ્ટી વિસ્તારમાં ભોજન સેવા</h4>
@@ -620,9 +620,9 @@
         </div>
       </div>
 
-      <!-- 3. Birthday Celebration with Kids -->
+      <!-- 5.jpeg: Donors serving food -->
       <div class="gal-item" onclick="sendSevaWA('જન્મદિવસ / શુભ પ્રસંગે બાળકોને ભોજન સેવા', '')">
-        <img src="seva3.jpg" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80'" alt="Birthday Food Seva">
+        <img src="5.jpeg" alt="Birthday Food Seva">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g3_tag">જન્મદિવસ ઉજવણી</span>
           <h4 data-i18n="g3_t">દાતાઓના શુભ પ્રસંગે બાળ ભોજન</h4>
@@ -631,9 +631,9 @@
         </div>
       </div>
 
-      <!-- 4. Footwear (Chappal) Distribution -->
+      <!-- 1.jpeg: Footwear distribution -->
       <div class="gal-item" onclick="sendSevaWA('જરૂરિયાતમંદ બહેનો અને બાળકોને ચપ્પલ (ફૂટવેર) વિતરણ', '')">
-        <img src="seva4.jpg" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80'" alt="Footwear Distribution">
+        <img src="1.jpeg" alt="Footwear Distribution">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g4_tag">ફૂટવેર અને વસ્ત્ર સેવા</span>
           <h4 data-i18n="g4_t">બહેનો અને બાળકોને ચપ્પલ વિતરણ</h4>
@@ -642,20 +642,20 @@
         </div>
       </div>
 
-      <!-- 5. Snacks & Fruits Distribution -->
+      <!-- 7.jpeg: Snacks & fruits -->
       <div class="gal-item" onclick="sendSevaWA('બાળકોને પૌષ્ટિક નાસ્તો અને ફળ વિતરણ સેવા', '')">
-        <img src="seva5.jpg" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=800&q=80'" alt="Snacks Distribution">
+        <img src="7.jpeg" alt="Snacks Distribution">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g5_tag">બાળ પોષણ સેવા</span>
-          <h4 data-i18n="g5_t">બાળકોને ગરમ નાસ્તો અને મીઠાઈ વિતરણ</h4>
+          <h4 data-i18n="g5_t">બાળકોને ગરમ નાસ્તો અને ફળ વિતરણ</h4>
           <p data-i18n="g5_d">નાના ભૂલકાંઓ માટે પ્રેમભર્યો પૌષ્ટિક આહાર</p>
           <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
         </div>
       </div>
 
-      <!-- 6. Elders & Women Support -->
+      <!-- 10.jpeg: Elderly mother & kids with Bharatbhai -->
       <div class="gal-item" onclick="sendSevaWA('વડીલો અને શ્રમજીવી પરિવારોની સેવા', '')">
-        <img src="seva6.jpg" onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80'" alt="Elders & Family Care">
+        <img src="10.jpeg" alt="Elders & Family Care">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g6_tag">વડીલ અને પરિવાર સેવા</span>
           <h4 data-i18n="g6_t">વૃદ્ધ માતાઓ અને બાળકોની સંભાળ</h4>
@@ -664,9 +664,9 @@
         </div>
       </div>
 
-      <!-- 7. Smiles with Kids -->
+      <!-- 8.jpeg: Big group of kids with Bharatbhai -->
       <div class="gal-item" onclick="sendSevaWA('શિયાળુ જેકેટ, બ્લેન્કેટ અને બાળ કલ્યાણ સેવા', '')">
-        <img src="seva7.jpg" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80'" alt="Happy Kids Group">
+        <img src="8.jpeg" alt="Happy Kids Group">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g7_tag">બાળ કલ્યાણ અભિયાન</span>
           <h4 data-i18n="g7_t">બાળકોના ચહેરા પર ખુશી અને સુરક્ષા</h4>
@@ -675,14 +675,36 @@
         </div>
       </div>
 
-      <!-- 8. Youth & College Volunteers -->
+      <!-- 2.jpeg: Youth & college volunteers -->
       <div class="gal-item" onclick="window.location.href='volunteer.html'">
-        <img src="seva8.jpg" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80'" alt="Youth Volunteers">
+        <img src="2.jpeg" alt="Youth Volunteers">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g8_tag">યુવા સેવા ટીમ</span>
           <h4 data-i18n="g8_t">વિદ્યાર્થીઓ અને સ્વયંસેવકોની સહભાગિતા</h4>
           <p data-i18n="g8_d">તમે પણ અમારી સેવા ટીમ સાથે જોડાઈ શકો છો</p>
           <span class="gal-action" data-i18n="g8_act">👉 સ્વયંસેવક બનવા ક્લિક કરો</span>
+        </div>
+      </div>
+
+      <!-- 6.jpeg: Children in queue -->
+      <div class="gal-item" onclick="sendSevaWA('ઝૂંપડપટ્ટીના બાળકો માટે નિયમિત ભોજન અને શિક્ષણ સેવા', '')">
+        <img src="6.jpeg" alt="Slum Kids Line">
+        <div class="gal-overlay">
+          <span class="gal-tag" data-i18n="g9_tag">બાળ સંભાળ સેવા</span>
+          <h4 data-i18n="g9_t">ઝૂંપડપટ્ટીના બાળકોનો પ્રેમ</h4>
+          <p data-i18n="g9_d">દરેક બાળકને યોગ્ય પોષણ અને સંસ્કાર મળે તેવો પ્રયાસ</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
+        </div>
+      </div>
+
+      <!-- 9.jpeg: Ground meal distribution -->
+      <div class="gal-item" onclick="sendSevaWA('નિઃસ્વાર્થ અન્નદાન મહાદાન સેવા', '')">
+        <img src="9.jpeg" alt="Ground Meal Distribution">
+        <div class="gal-overlay">
+          <span class="gal-tag" data-i18n="g10_tag">નિઃસ્વાર્થ સેવા</span>
+          <h4 data-i18n="g10_t">દરેક ભૂખ્યા સુધી પહોંચતું ભોજન</h4>
+          <p data-i18n="g10_d">“માનવ સેવા એ જ પ્રભુ સેવા”</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
         </div>
       </div>
     </div>
@@ -902,10 +924,12 @@
         g2_tag: "સેવા રથ અભિયાન", g2_t: "ઝૂંપડપટ્ટી વિસ્તારમાં ભોજન સેવા", g2_d: "“જે કર્મ સારું કરજો, તેનાથી મોટો કોઈ ધર્મ નથી”",
         g3_tag: "જન્મદિવસ ઉજવણી", g3_t: "દાતાઓના શુભ પ્રસંગે બાળ ભોજન", g3_d: "બાળકોના ચહેરા પર સ્મિત સાથે યાદગાર ઉજવણી",
         g4_tag: "ફૂટવેર અને વસ્ત્ર સેવા", g4_t: "બહેનો અને બાળકોને ચપ્પલ વિતરણ", g4_d: "ઉઘાડા પગે ચાલતા જરૂરિયાતમંદો માટે માનવતાની પહેલ",
-        g5_tag: "બાળ પોષણ સેવા", g5_t: "બાળકોને ગરમ નાસ્તો અને મીઠાઈ વિતરણ", g5_d: "નાના ભૂલકાંઓ માટે પ્રેમભર્યો પૌષ્ટિક આહાર",
+        g5_tag: "બાળ પોષણ સેવા", g5_t: "બાળકોને ગરમ નાસ્તો અને ફળ વિતરણ", g5_d: "નાના ભૂલકાંઓ માટે પ્રેમભર્યો પૌષ્ટિક આહાર",
         g6_tag: "વડીલ અને પરિવાર સેવા", g6_t: "વૃદ્ધ માતાઓ અને બાળકોની સંભાળ", g6_d: "સમાજના છેવાડાના પરિવારો સુધી પહોંચતી મદદ",
         g7_tag: "બાળ કલ્યાણ અભિયાન", g7_t: "બાળકોના ચહેરા પર ખુશી અને સુરક્ષા", g7_d: "શિયાળામાં ગરમ વસ્ત્રો અને શિક્ષણ માટે સહયોગ",
         g8_tag: "યુવા સેવા ટીમ", g8_t: "વિદ્યાર્થીઓ અને સ્વયંસેવકોની સહભાગિતા", g8_d: "તમે પણ અમારી સેવા ટીમ સાથે જોડાઈ શકો છો",
+        g9_tag: "બાળ સંભાળ સેવા", g9_t: "ઝૂંપડપટ્ટીના બાળકોનો પ્રેમ", g9_d: "દરેક બાળકને યોગ્ય પોષણ અને સંસ્કાર મળે તેવો પ્રયાસ",
+        g10_tag: "નિઃસ્વાર્થ સેવા", g10_t: "દરેક ભૂખ્યા સુધી પહોંચતું ભોજન", g10_d: "“માનવ સેવા એ જ પ્રભુ સેવા”",
         g_act: "👉 આ સેવામાં જોડાવા ક્લિક કરો",
         g8_act: "👉 સ્વયંસેવક બનવા ક્લિક કરો",
         q_heading: "સેવા સંદેશ અને પ્રેરણા",
@@ -957,10 +981,12 @@
         g2_tag: "सेवा रथ अभियान", g2_t: "झुग्गी-बस्ती क्षेत्र में भोजन सेवा", g2_d: "“अच्छा कर्म ही सबसे बड़ा धर्म है”",
         g3_tag: "जन्मदिन उत्सव", g3_t: "दाताओं के शुभ अवसर पर बाल भोजन", g3_d: "बच्चों के चेहरे पर मुस्कान के साथ यादगार उत्सव",
         g4_tag: "फुटवेयर और वस्त्र सेवा", g4_t: "बहनों और बच्चों को चप्पल वितरण", g4_d: "नंगे पैर चलने वाले ज़रूरतमंदों के लिए मानवता की पहल",
-        g5_tag: "बाल पोषण सेवा", g5_t: "बच्चों को गर्म नाश्ता और मिठाई वितरण", g5_d: "नन्हे बच्चों के लिए प्रेमभरा पौष्टिक आहार",
+        g5_tag: "बाल पोषण सेवा", g5_t: "बच्चों को गर्म नाश्ता और फल वितरण", g5_d: "नन्हे बच्चों के लिए प्रेमभरा पौष्टिक आहार",
         g6_tag: "बुजुर्ग और परिवार सेवा", g6_t: "वृद्ध माताओं और बच्चों की देखभाल", g6_d: "समाज के अंतिम परिवारों तक पहुँचती मदद",
         g7_tag: "बाल कल्याण अभियान", g7_t: "बच्चों के चेहरे पर खुशी और सुरक्षा", g7_d: "सर्दियों में गर्म कपड़े और शिक्षा के लिए सहयोग",
         g8_tag: "युवा सेवा टीम", g8_t: "छात्रों और स्वयंसेवकों की सहभागिता", g8_d: "आप भी हमारी सेवा टीम से जुड़ सकते हैं",
+        g9_tag: "बाल देखभाल सेवा", g9_t: "झुग्गी-बस्ती के बच्चों का प्यार", g9_d: "हर बच्चे को उचित पोषण और संस्कार मिले यही प्रयास",
+        g10_tag: "निःस्वार्थ सेवा", g10_t: "हर भूखे तक पहुँचता भोजन", g10_d: "“मानव सेवा ही प्रभु सेवा”",
         g_act: "👉 इस सेवा से जुड़ने के लिए क्लिक करें",
         g8_act: "👉 स्वयंसेवक बनने के लिए क्लिक करें",
         q_heading: "सेवा संदेश और प्रेरणा",
@@ -1012,10 +1038,12 @@
         g2_tag: "Seva Rath Drive", g2_t: "Slum Community Food Service", g2_d: "Good deeds are the highest form of humanity",
         g3_tag: "Birthday Seva", g3_t: "Celebrating Birthdays with Kids", g3_d: "Making special occasions memorable with children's smiles",
         g4_tag: "Footwear & Clothes", g4_t: "Slippers Distribution for Women & Kids", g4_d: "Protecting barefoot families in slum communities",
-        g5_tag: "Child Nutrition", g5_t: "Warm Snacks & Sweets Drive", g5_d: "Loving care and nutrition for young children",
+        g5_tag: "Child Nutrition", g5_t: "Warm Snacks & Fruits Drive", g5_d: "Loving care and nutrition for young children",
         g6_tag: "Elders & Family Care", g6_t: "Supporting Elderly Mothers & Families", g6_d: "Reaching the most vulnerable households",
         g7_tag: "Child Welfare", g7_t: "Smiles, Warmth & Protection", g7_d: "Winter jackets, blankets, and school support",
         g8_tag: "Youth Volunteers", g8_t: "Students & Youth Participation", g8_d: "Join our active volunteer team on the ground",
+        g9_tag: "Child Care Drive", g9_t: "Love & Care for Slum Children", g9_d: "Ensuring proper nutrition and values for every child",
+        g10_tag: "Selfless Service", g10_t: "Meals Reaching Every Hungry Soul", g10_d: "“Service to humanity is service to God”",
         g_act: "👉 Tap to join this Seva",
         g8_act: "👉 Tap to become a Volunteer",
         q_heading: "Words of Seva & Inspiration",
