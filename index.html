@@ -28,6 +28,17 @@
       line-height: 1.6;
     }
 
+    /* Trust Top Strip */
+    .trust-strip {
+      background: var(--navy-dark);
+      color: #fde68a;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      letter-spacing: 0.3px;
+    }
+
     /* Navbar */
     header {
       background: #ffffff;
@@ -102,7 +113,8 @@
     /* Hero Section */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, rgba(9, 26, 43, 0.90) 0%, rgba(15, 41, 66, 0.84) 55%, rgba(13, 148, 136, 0.82) 100%),
+      background: linear-gradient(135deg, rgba(9, 26, 43, 0.90) 0%, rgba(15, 41, 66, 0.85) 55%, rgba(13, 148, 136, 0.82) 100%),
+                  url('seva1.jpg') center/cover no-repeat,
                   url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
       color: #fff;
       padding: 60px 16px 78px;
@@ -110,8 +122,8 @@
     }
     .hero-badge {
       display: inline-block;
-      background: rgba(217, 119, 6, 0.25);
-      border: 1px solid rgba(245, 158, 11, 0.6);
+      background: rgba(217, 119, 6, 0.28);
+      border: 1px solid rgba(245, 158, 11, 0.7);
       color: #fde68a;
       padding: 5px 14px;
       border-radius: 20px;
@@ -119,8 +131,8 @@
       font-weight: 700;
       margin-bottom: 14px;
     }
-    .hero h2 { font-size: 1.95rem; font-weight: 800; max-width: 820px; margin: 0 auto 12px; }
-    .hero p { font-size: 1rem; max-width: 690px; margin: 0 auto 24px; color: #e2e8f0; }
+    .hero h2 { font-size: 1.95rem; font-weight: 800; max-width: 840px; margin: 0 auto 12px; }
+    .hero p { font-size: 1rem; max-width: 700px; margin: 0 auto 24px; color: #e2e8f0; }
     .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .btn {
       padding: 12px 22px;
@@ -136,8 +148,10 @@
       cursor: pointer;
     }
     .btn-gold { background: var(--gold); color: #fff; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4); }
+    .btn-gold:hover { background: #b45309; transform: translateY(-2px); }
     .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid #fff; }
     .btn-wa { background: #25D366; color: #fff; }
+    .btn-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
 
     /* Stats Bar */
     .stats-wrap {
@@ -160,6 +174,33 @@
     }
     .stat-item h3 { font-size: 1.5rem; color: var(--navy); font-weight: 800; }
     .stat-item p { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    /* Instagram Broadcast Channel Join Banner */
+    .channel-wrap { max-width: 1140px; margin: 20px auto; padding: 0 14px; }
+    .channel-banner {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+      border: 2px solid #db2777;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 6px 20px rgba(219, 39, 119, 0.1);
+    }
+    .ch-badge {
+      background: #be185d;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 14px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .channel-banner h3 { color: var(--navy); font-size: 1.25rem; font-weight: 800; margin-bottom: 4px; }
+    .channel-banner p { color: #334155; font-size: 0.92rem; max-width: 680px; }
 
     /* Highlighted Mission */
     .highlight-wrap { max-width: 1140px; margin: 25px auto; padding: 0 14px; }
@@ -185,31 +226,7 @@
     }
     .food-highlight h3 { color: var(--navy); font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
     .food-highlight p { color: #1e293b; font-size: 0.94rem; margin-bottom: 14px; }
-    .hl-img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; }
-
-    .campaign-banner {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 2px solid #f59e0b;
-      border-radius: 18px;
-      padding: 20px;
-      margin-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .camp-badge {
-      background: #dc2626;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 14px;
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-    .campaign-banner h3 { color: var(--navy); font-size: 1.25rem; font-weight: 800; }
+    .hl-img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
 
     /* Sections */
     .section { max-width: 1140px; margin: 45px auto; padding: 0 14px; }
@@ -218,31 +235,46 @@
     .section-title .line { width: 60px; height: 4px; background: var(--gold); margin: 8px auto 10px; border-radius: 2px; }
     .section-title p { color: var(--muted); max-width: 650px; margin: 0 auto; font-size: 0.94rem; }
 
-    /* Gallery (6 Ground Seva Cards) */
+    /* Professional Hover Seva Gallery (8 Real Photos) */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 18px;
     }
     .gal-item {
       position: relative;
-      height: 250px;
+      height: 280px;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 6px 18px rgba(15, 41, 66, 0.12);
+      box-shadow: 0 6px 18px rgba(15, 41, 66, 0.14);
       cursor: pointer;
+      border: 2px solid #e2e8f0;
+      transition: border-color 0.3s ease, transform 0.3s ease;
     }
-    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-    .gal-item:hover img { transform: scale(1.1); }
+    .gal-item:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gal-item:hover img { transform: scale(1.12); }
     .gal-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(9, 26, 43, 0.94) 14%, rgba(9, 26, 43, 0.25) 60%, transparent 100%);
+      background: linear-gradient(to top, rgba(9, 26, 43, 0.95) 18%, rgba(9, 26, 43, 0.35) 60%, transparent 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       padding: 16px;
       color: #fff;
+      transition: background 0.3s ease;
+    }
+    .gal-item:hover .gal-overlay {
+      background: linear-gradient(to top, rgba(9, 26, 43, 0.98) 28%, rgba(13, 148, 136, 0.45) 75%, transparent 100%);
     }
     .gal-tag {
       background: var(--gold);
@@ -252,12 +284,25 @@
       padding: 3px 10px;
       border-radius: 12px;
       width: fit-content;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
-    .gal-overlay h4 { font-size: 1.02rem; margin-bottom: 2px; }
-    .gal-overlay p { font-size: 0.82rem; color: #e2e8f0; }
+    .gal-overlay h4 { font-size: 1.04rem; margin-bottom: 4px; font-weight: 800; }
+    .gal-overlay p { font-size: 0.82rem; color: #e2e8f0; line-height: 1.4; }
+    .gal-action {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde68a;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.3s ease;
+    }
+    .gal-item:hover .gal-action {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    /* Inspiring Slogans Quote Grid (From Bharatbhai's Posts) */
+    /* Inspiring Slogans Quote Grid */
     .quotes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -273,7 +318,7 @@
     .quote-card i { color: var(--gold); font-size: 1.3rem; margin-bottom: 8px; display: block; }
     .quote-card p { font-weight: 700; color: var(--navy); font-size: 0.96rem; line-height: 1.55; }
 
-    /* Donation & Bank Details (STRICT MOBILE FIT - NO OVERFLOW) */
+    /* Donation & NRI Support Section */
     .donate-box {
       background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: #fff;
@@ -297,6 +342,15 @@
       border-radius: 12px;
       margin: 12px 0;
       font-size: 0.9rem;
+    }
+    .nri-box {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin: 10px 0 14px;
+      font-size: 0.86rem;
+      color: #fef3c7;
     }
     .donate-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
     .amt-chip {
@@ -403,7 +457,7 @@
     /* Social Section */
     .social-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
     }
     .social-card {
@@ -412,8 +466,9 @@
       text-decoration: none; color: #fff; font-weight: 700;
       overflow: hidden;
     }
-    .social-card div { min-width: 0; word-break: break-all; }
+    .social-card div { min-width: 0; word-break: break-word; }
     .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .ig-ch { background: linear-gradient(45deg, #be185d, #9d174d); }
     .fb { background: #1877F2; }
     .wa { background: #16a34a; }
     .em { background: var(--navy); }
@@ -441,6 +496,11 @@
   </style>
 </head>
 <body>
+
+  <!-- Top Trust Strip -->
+  <div class="trust-strip" data-i18n="top_strip">
+    ✅ Registered Public Charitable Trust (Reg No: E/177472) • Gandhinagar, Gujarat • 100% Transparent Grassroots Seva
+  </div>
 
   <!-- Header -->
   <header>
@@ -471,10 +531,10 @@
   <section class="hero">
     <div class="hero-badge" data-i18n="hero_badge">ગાંધીનગર, ગુજરાત • રજી. નં. E/177472</div>
     <h2 data-i18n="hero_title">ચાલો આપણા બાળકોને આપણે મદદ કરીએ, આપણે નહીં કરીએ તો કોણ કરશે?</h2>
-    <p data-i18n="hero_sub">ઝૂંપડપટ્ટીના ભૂખ્યા બાળકોને નિયમિત ભોજન, ગરીબ બાળકોને શિક્ષણ, શિયાળામાં ગરમ જેકેટ-ધાબળા અને વડીલોની નિઃસ્વાર્થ સેવા — તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.</p>
+    <p data-i18n="hero_sub">ઝૂંપડપટ્ટીના ભૂખ્યા બાળકોને નિયમિત ભોજન, ગરીબ બાળકોને ચપ્પલ અને વસ્ત્ર વિતરણ, શિયાળામાં ગરમ જેકેટ-ધાબળા અને વડીલોની નિઃસ્વાર્થ સેવા — દેશ-વિદેશથી તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.</p>
     <div class="hero-btns">
       <a href="#yogdan" class="btn btn-gold"><i class="fas fa-hand-holding-heart"></i> <span data-i18n="btn_donate">સેવામાં યોગદાન આપો</span></a>
-      <a href="#inquiry" class="btn btn-outline"><i class="fas fa-comment-dots"></i> <span data-i18n="btn_inq">પૂછપરછ / સેવા જોડાણ</span></a>
+      <a href="https://www.instagram.com/j/AbZB_Xd_gIhVybc_/" target="_blank" class="btn btn-ig"><i class="fab fa-instagram"></i> <span data-i18n="btn_ch">Instagram ચેનલમાં જોડાઓ</span></a>
     </div>
   </section>
 
@@ -500,6 +560,20 @@
     </div>
   </div>
 
+  <!-- Instagram Broadcast Channel Highlight Banner -->
+  <div class="channel-wrap">
+    <div class="channel-banner">
+      <div>
+        <span class="ch-badge" data-i18n="ch_badge">📢 LIVE SEVA UPDATES • INSTAGRAM CHANNEL</span>
+        <h3 data-i18n="ch_title">પરમાર ભરત ફાઉન્ડેશનની ઓફિશિયલ Instagram ચેનલમાં જોડાઓ</h3>
+        <p data-i18n="ch_desc">રોજિંદા સેવા કાર્યોના લાઈવ ફોટા, વીડિયો, દાનની પારદર્શક વિગતો અને આગામી સેવા અભિયાનની માહિતી સીધી તમારા Instagram પર મેળવો.</p>
+      </div>
+      <a href="https://www.instagram.com/j/AbZB_Xd_gIhVybc_/" target="_blank" class="btn btn-ig">
+        <i class="fab fa-instagram"></i> <span data-i18n="ch_btn">ચેનલમાં જોડાઓ (Join Channel)</span>
+      </a>
+    </div>
+  </div>
+
   <!-- Highlighted Primary Mission -->
   <div class="highlight-wrap">
     <div class="food-highlight">
@@ -513,85 +587,108 @@
       </div>
       <img src="seva1.jpg" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80'" alt="Slum Children Food Distribution" class="hl-img">
     </div>
-
-    <div class="campaign-banner">
-      <div>
-        <span class="camp-badge" data-i18n="camp_tag">❄️ ચાલુ શિયાળુ સેવા અભિયાન</span>
-        <h3 data-i18n="camp_title">આ શિયાળામાં ઝૂંપડપટ્ટીના બાળકોને જેકેટ, બ્લેન્કેટ, હાથના મોજા અને ટોપી દાન કરીએ</h3>
-        <p data-i18n="camp_desc">“ઠંડી બધાને લાગે છે, પણ રક્ષણ બધાને નથી મળતું... આ બાળકો માટે આગળ આવો.”</p>
-      </div>
-      <a href="#inquiry" class="btn btn-outline" style="background:var(--navy); border-color:var(--navy);">
-        <i class="fas fa-mitten"></i> <span data-i18n="camp_btn">બાળકો માટે જેકેટ આપો</span>
-      </a>
-    </div>
   </div>
 
-  <!-- Seva Gallery (6 Ground Activities from Instagram) -->
+  <!-- Seva-Wise Real Photo Gallery with Hover Effect -->
   <section class="section">
     <div class="section-title">
-      <h2 data-i18n="gal_title">સેવા કાર્યોની જીવંત ઝલક</h2>
+      <h2 data-i18n="gal_title">સેવા કાર્યોની જીવંત ઝલક (Real Ground Seva)</h2>
       <div class="line"></div>
-      <p data-i18n="gal_sub">ગાંધીનગર અને આસપાસના વિસ્તારોમાં થયેલા માનવતાવાદી સેવા કાર્યો (ફોટો અપલોડ: seva1.jpg થી seva6.jpg)</p>
+      <p data-i18n="gal_sub">ગાંધીનગર અને આસપાસના વિસ્તારોમાં થયેલા માનવતાવાદી સેવા કાર્યો — કોઈ પણ સેવામાં જોડાવા ફોટો પર ક્લિક કરો</p>
     </div>
 
     <div class="gallery-grid">
-      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
-        <img src="seva1.jpg" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80'" alt="Slum Food Seva">
+      <!-- 1. Meal Thali Distribution -->
+      <div class="gal-item" onclick="sendSevaWA('ઝૂંપડપટ્ટીના બાળકોને ગરમ થાળી ભોજન સેવા', '')">
+        <img src="seva1.jpg" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80'" alt="Meal Thali Seva">
         <div class="gal-overlay">
           <span class="gal-tag" data-i18n="g1_tag">અન્નદાન મહાદાન</span>
-          <h4 data-i18n="g1_t">ઝૂંપડપટ્ટીના બાળકોને ભોજન</h4>
-          <p data-i18n="g1_d">એક ટંકનું ભોજન કરાવીને મળેલી દુઆ લાખો રૂપિયાથી કિંમતી છે</p>
+          <h4 data-i18n="g1_t">બાળકોને ગરમ થાળી ભોજન વિતરણ</h4>
+          <p data-i18n="g1_d">ભૂખ્યા બાળકોના હાથમાં પ્રેમથી ભોજનની થાળી</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
         </div>
       </div>
 
-      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
-        <img src="seva2.jpg" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80'" alt="Birthday Seva">
+      <!-- 2. Seva Rath Food Drive -->
+      <div class="gal-item" onclick="sendSevaWA('સેવા રથ દ્વારા રોટલી-શાક-ભાત ભોજન સેવા', '')">
+        <img src="seva2.jpg" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80'" alt="Seva Rath Food">
         <div class="gal-overlay">
-          <span class="gal-tag" data-i18n="g2_tag">જન્મદિવસ સેવા</span>
-          <h4 data-i18n="g2_t">ગરીબ બાળકો સાથે જન્મદિવસ ઉજવણી</h4>
-          <p data-i18n="g2_d">કેક કાપવા કરતા ભૂખ્યાને ભોજન કરાવવું શ્રેષ્ઠ ઉજવણી</p>
+          <span class="gal-tag" data-i18n="g2_tag">સેવા રથ અભિયાન</span>
+          <h4 data-i18n="g2_t">ઝૂંપડપટ્ટી વિસ્તારમાં ભોજન સેવા</h4>
+          <p data-i18n="g2_d">“જે કર્મ સારું કરજો, તેનાથી મોટો કોઈ ધર્મ નથી”</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
         </div>
       </div>
 
-      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
-        <img src="seva3.jpg" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80'" alt="Winter Jacket Drive">
+      <!-- 3. Birthday Celebration with Kids -->
+      <div class="gal-item" onclick="sendSevaWA('જન્મદિવસ / શુભ પ્રસંગે બાળકોને ભોજન સેવા', '')">
+        <img src="seva3.jpg" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80'" alt="Birthday Food Seva">
         <div class="gal-overlay">
-          <span class="gal-tag" data-i18n="g3_tag">શિયાળુ રક્ષણ</span>
-          <h4 data-i18n="g3_t">જેકેટ, બ્લેન્કેટ, ટોપી અને મોજા વિતરણ</h4>
-          <p data-i18n="g3_d">આવો, આપણો નાનો સહયોગ કોઈના શિયાળાને હૂંફાળો બનાવે</p>
+          <span class="gal-tag" data-i18n="g3_tag">જન્મદિવસ ઉજવણી</span>
+          <h4 data-i18n="g3_t">દાતાઓના શુભ પ્રસંગે બાળ ભોજન</h4>
+          <p data-i18n="g3_d">બાળકોના ચહેરા પર સ્મિત સાથે યાદગાર ઉજવણી</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
         </div>
       </div>
 
-      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
-        <img src="seva4.jpg" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80'" alt="Child Care & Education">
+      <!-- 4. Footwear (Chappal) Distribution -->
+      <div class="gal-item" onclick="sendSevaWA('જરૂરિયાતમંદ બહેનો અને બાળકોને ચપ્પલ (ફૂટવેર) વિતરણ', '')">
+        <img src="seva4.jpg" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80'" alt="Footwear Distribution">
         <div class="gal-overlay">
-          <span class="gal-tag" data-i18n="g4_tag">બાળ સંભાળ અને શિક્ષણ</span>
-          <h4 data-i18n="g4_t">નાના બાળકોને પ્રેમ, કપડાં અને શિક્ષણ સહાય</h4>
-          <p data-i18n="g4_d">દરેક બાળકના ચહેરા પર સ્મિત એ જ સાચો સંતોષ</p>
+          <span class="gal-tag" data-i18n="g4_tag">ફૂટવેર અને વસ્ત્ર સેવા</span>
+          <h4 data-i18n="g4_t">બહેનો અને બાળકોને ચપ્પલ વિતરણ</h4>
+          <p data-i18n="g4_d">ઉઘાડા પગે ચાલતા જરૂરિયાતમંદો માટે માનવતાની પહેલ</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
         </div>
       </div>
 
-      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
-        <img src="seva5.jpg" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=800&q=80'" alt="Elders Support">
+      <!-- 5. Snacks & Fruits Distribution -->
+      <div class="gal-item" onclick="sendSevaWA('બાળકોને પૌષ્ટિક નાસ્તો અને ફળ વિતરણ સેવા', '')">
+        <img src="seva5.jpg" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=800&q=80'" alt="Snacks Distribution">
         <div class="gal-overlay">
-          <span class="gal-tag" data-i18n="g5_tag">વડીલ અને જરૂરિયાતમંદ સેવા</span>
-          <h4 data-i18n="g5_t">વૃદ્ધો અને શ્રમજીવી પરિવારોને સહાય</h4>
-          <p data-i18n="g5_d">પથ્થર પૂજવાથી ભગવાન મળે કે ન મળે, મદદ કરવાથી જરૂર મળે છે</p>
+          <span class="gal-tag" data-i18n="g5_tag">બાળ પોષણ સેવા</span>
+          <h4 data-i18n="g5_t">બાળકોને ગરમ નાસ્તો અને મીઠાઈ વિતરણ</h4>
+          <p data-i18n="g5_d">નાના ભૂલકાંઓ માટે પ્રેમભર્યો પૌષ્ટિક આહાર</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
         </div>
       </div>
 
-      <div class="gal-item" onclick="window.open('https://www.instagram.com/parmarbharat02/', '_blank')">
-        <img src="seva6.jpg" onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80'" alt="Ration & Community Drive">
+      <!-- 6. Elders & Women Support -->
+      <div class="gal-item" onclick="sendSevaWA('વડીલો અને શ્રમજીવી પરિવારોની સેવા', '')">
+        <img src="seva6.jpg" onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80'" alt="Elders & Family Care">
         <div class="gal-overlay">
-          <span class="gal-tag" data-i18n="g6_tag">રાશન અને પર્યાવરણ સેવા</span>
-          <h4 data-i18n="g6_t">રાશન કિટ અને પ્રકૃતિ સંરક્ષણ</h4>
-          <p data-i18n="g6_d">જ્યાં સુધી કોઈ ભૂખ્યો તડપે છે, ત્યાં સુધી મંદિરમાં ચઢાવેલું અન્ન અધૂરું છે</p>
+          <span class="gal-tag" data-i18n="g6_tag">વડીલ અને પરિવાર સેવા</span>
+          <h4 data-i18n="g6_t">વૃદ્ધ માતાઓ અને બાળકોની સંભાળ</h4>
+          <p data-i18n="g6_d">સમાજના છેવાડાના પરિવારો સુધી પહોંચતી મદદ</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
+        </div>
+      </div>
+
+      <!-- 7. Smiles with Kids -->
+      <div class="gal-item" onclick="sendSevaWA('શિયાળુ જેકેટ, બ્લેન્કેટ અને બાળ કલ્યાણ સેવા', '')">
+        <img src="seva7.jpg" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80'" alt="Happy Kids Group">
+        <div class="gal-overlay">
+          <span class="gal-tag" data-i18n="g7_tag">બાળ કલ્યાણ અભિયાન</span>
+          <h4 data-i18n="g7_t">બાળકોના ચહેરા પર ખુશી અને સુરક્ષા</h4>
+          <p data-i18n="g7_d">શિયાળામાં ગરમ વસ્ત્રો અને શિક્ષણ માટે સહયોગ</p>
+          <span class="gal-action" data-i18n="g_act">👉 આ સેવામાં જોડાવા ક્લિક કરો</span>
+        </div>
+      </div>
+
+      <!-- 8. Youth & College Volunteers -->
+      <div class="gal-item" onclick="window.location.href='volunteer.html'">
+        <img src="seva8.jpg" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80'" alt="Youth Volunteers">
+        <div class="gal-overlay">
+          <span class="gal-tag" data-i18n="g8_tag">યુવા સેવા ટીમ</span>
+          <h4 data-i18n="g8_t">વિદ્યાર્થીઓ અને સ્વયંસેવકોની સહભાગિતા</h4>
+          <p data-i18n="g8_d">તમે પણ અમારી સેવા ટીમ સાથે જોડાઈ શકો છો</p>
+          <span class="gal-action" data-i18n="g8_act">👉 સ્વયંસેવક બનવા ક્લિક કરો</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Heartfelt Slogans Section (From Bharatbhai's Posts) -->
+  <!-- Heartfelt Slogans Section -->
   <section class="section">
     <div class="section-title">
       <h2 data-i18n="q_heading">સેવા સંદેશ અને પ્રેરણા</h2>
@@ -617,7 +714,7 @@
     </div>
   </section>
 
-  <!-- Donation / Official Bank & UPI Section -->
+  <!-- Donation / Official Bank & NRI Section -->
   <section class="section" id="yogdan">
     <div class="donate-box">
       <div>
@@ -626,9 +723,12 @@
         <div class="upi-badge">
           <i class="fas fa-mobile-alt"></i> <strong>GPay / PhonePe / Paytm:</strong> <span style="color:#fde68a; font-weight:800;">9512457008</span>
         </div>
+        <div class="nri-box" data-i18n="nri_note">
+          🌍 <strong>For Out of India (NRI / International Donors):</strong> વિદેશથી યોગદાન આપવા માટે સીધો <strong>+91 95124 57008</strong> પર Call અથવા WhatsApp કરો.
+        </div>
         <div class="donate-options">
           <button class="amt-chip" onclick="sendSevaWA('ઝૂંપડપટ્ટીના બાળકો માટે ભોજન સેવા', '₹251')">₹251 (બાળ ભોજન)</button>
-          <button class="amt-chip" onclick="sendSevaWA('બાળકો માટે ગરમ જેકેટ / બ્લેન્કેટ સેવા', '₹501')">₹501 (ગરમ જેકેટ)</button>
+          <button class="amt-chip" onclick="sendSevaWA('બાળકો માટે ગરમ જેકેટ / ચપ્પલ સેવા', '₹501')">₹501 (જેકેટ / ચપ્પલ)</button>
           <button class="amt-chip" onclick="sendSevaWA('જરૂરિયાતમંદ પરિવાર માટે રાશન કિટ સેવા', '₹1,100')">₹1,100 (રાશન કિટ)</button>
           <button class="amt-chip" onclick="sendSevaWA('જન્મદિવસ / શુભ પ્રસંગે મહાસેવા', '₹2,100+')">₹2,100+ (મહાસેવા)</button>
         </div>
@@ -637,7 +737,7 @@
         </button>
       </div>
 
-      <!-- Responsive Bank Details Card (Mobile Safe - No Horizontal Overflow) -->
+      <!-- Responsive Bank Details Card -->
       <div class="bank-card">
         <h4 data-i18n="bank_head">🏦 બેંક ખાતાની સત્તાવાર વિગતો</h4>
         <div class="bank-row">
@@ -680,7 +780,7 @@
         <div class="inq-chips">
           <button class="inq-chip" onclick="quickInq('જન્મદિવસ / શુભ પ્રસંગે ઝૂંપડપટ્ટીના બાળકોને ભોજન કરાવવાની સેવામાં જોડાવું છે.')">🎂 જન્મદિવસ ભોજન સેવા</button>
           <button class="inq-chip" onclick="quickInq('શિયાળામાં ગરીબ બાળકો માટે ગરમ જેકેટ / બ્લેન્કેટ / ટોપી દાન કરવા છે.')">🧥 ગરમ જેકેટ / વસ્ત્ર દાન</button>
-          <button class="inq-chip" onclick="quickInq('ગરીબ બાળકોના શિક્ષણ (ચોપડા / સ્કૂલ કિટ) માટે સહયોગ આપવો છે.')">📚 બાળ શિક્ષણ સહાય</button>
+          <button class="inq-chip" onclick="quickInq('જરૂરિયાતમંદ બહેનો અને બાળકોને ચપ્પલ (ફૂટવેર) વિતરણ સેવામાં જોડાવું છે.')">👟 ચપ્પલ (ફૂટવેર) સેવા</button>
           <button class="inq-chip" onclick="quickInq('અમારા વિસ્તારમાં જરૂરિયાતમંદ પરિવાર / બાળકોને મદદની જરૂર છે.')">🆘 મદદ માટે જાણ કરવી છે</button>
           <button class="inq-chip" onclick="quickInq('Parmar Bharat Foundation ની સેવા ટીમમાં સ્વયંસેવક (Volunteer) તરીકે જોડાવું છે.')">🤝 સ્વયંસેવક બનવું છે</button>
         </div>
@@ -698,14 +798,14 @@
           <option value="ઝૂંપડપટ્ટીના બાળકોને ભોજન સેવા (અન્નદાન)">ઝૂંપડપટ્ટીના બાળકોને ભોજન સેવા (અન્નદાન)</option>
           <option value="જન્મદિવસ / લગ્નતિથિ નિમિત્તે ભોજન સેવા">જન્મદિવસ / લગ્નતિથિ નિમિત્તે ભોજન સેવા</option>
           <option value="ગરમ જેકેટ / બ્લેન્કેટ / રાશન કિટ દાન">ગરમ જેકેટ / બ્લેન્કેટ / રાશન કિટ દાન</option>
-          <option value="બાળ શિક્ષણ સહાય (ચોપડા / કિટ)">બાળ શિક્ષણ સહાય (ચોપડા / કિટ)</option>
+          <option value="ચપ્પલ (ફૂટવેર) અને વસ્ત્ર વિતરણ સેવા">ચપ્પલ (ફૂટવેર) અને વસ્ત્ર વિતરણ સેવા</option>
+          <option value="વિદેશથી (NRI) યોગદાન પૂછપરછ">વિદેશથી (NRI) યોગદાન પૂછપરછ</option>
           <option value="જરૂરિયાતમંદની મદદ માટે જાણ (Help Request)">જરૂરિયાતમંદની મદદ માટે જાણ (Help Request)</option>
           <option value="સ્વયંસેવક (Volunteer) તરીકે જોડાવા માટે">સ્વયંસેવક (Volunteer) તરીકે જોડાવા માટે</option>
-          <option value="બેંક / UPI / અન્ય પૂછપરછ">બેંક / UPI / અન્ય પૂછપરછ</option>
         </select>
 
-        <label data-i18n="f_city">શહેર / વિસ્તાર અને સંદેશ *</label>
-        <textarea id="inqMsg" rows="2" required placeholder="દા.ત. ગાંધીનગર - મારે રવિવારે ભોજન સેવામાં જોડાવું છે..."></textarea>
+        <label data-i18n="f_city">શહેર / દેશ / વિસ્તાર અને સંદેશ *</label>
+        <textarea id="inqMsg" rows="2" required placeholder="દા.ત. ગાંધીનગર / USA - મારે બાળકોના ભોજન સેવામાં જોડાવું છે..."></textarea>
 
         <button type="submit" class="btn btn-wa" style="width:100%; justify-content:center;">
           <i class="fab fa-whatsapp"></i> <span data-i18n="inq_btn">WhatsApp પર વિગત મોકલો</span>
@@ -714,25 +814,32 @@
     </div>
   </section>
 
-  <!-- Social Media & Contact Integration -->
+  <!-- Social Media & Channel Integration -->
   <section class="section">
     <div class="section-title">
       <h2 data-i18n="soc_title">અમારી સાથે જોડાઓ</h2>
       <div class="line"></div>
-      <p data-i18n="soc_sub">રોજિંદા સેવા કાર્યોના લાઈવ વીડિયો, અપડેટ્સ અને સીધો સંપર્ક</p>
+      <p data-i18n="soc_sub">Instagram ચેનલ, પેજ અને WhatsApp પર રોજિંદા સેવા કાર્યોના અપડેટ્સ મેળવો</p>
     </div>
     <div class="social-grid">
+      <a href="https://www.instagram.com/j/AbZB_Xd_gIhVybc_/" target="_blank" class="social-card ig-ch">
+        <i class="fas fa-bullhorn"></i>
+        <div>
+          <div>Instagram Channel</div>
+          <small>Join Official Seva Channel</small>
+        </div>
+      </a>
       <a href="https://www.instagram.com/parmarbharat02/" target="_blank" class="social-card ig">
         <i class="fab fa-instagram"></i>
         <div>
-          <div>Instagram</div>
+          <div>Instagram Profile</div>
           <small>@parmarbharat02 • 37.1K+</small>
         </div>
       </a>
       <a href="https://www.facebook.com/share/1FpbzEJMdQ/" target="_blank" class="social-card fb">
         <i class="fab fa-facebook"></i>
         <div>
-          <div>Facebook</div>
+          <div>Facebook Page</div>
           <small>Parmar Bharat • 15K+</small>
         </div>
       </a>
@@ -761,7 +868,7 @@
   <!-- Footer -->
   <footer>
     <p><strong>Parmar Bharat Foundation (પરમાર ભરત ફાઉન્ડેશન)</strong></p>
-    <p>Reg No: E/177472 | Helpline: <a href="tel:+919512457008">9512457008</a> | Gandhinagar, Gujarat</p>
+    <p>Reg No: E/177472 | Helpline: <a href="tel:+919512457008">+91 95124 57008</a> | Gandhinagar, Gujarat</p>
     <p>Email: <a href="mailto:parmarbharatfoundation2026@gmail.com">parmarbharatfoundation2026@gmail.com</a></p>
     <p style="margin-top:8px; font-size:0.8rem;">© 2026 Parmar Bharat Foundation. All Rights Reserved.</p>
   </footer>
@@ -769,33 +876,38 @@
   <script>
     const translations = {
       gu: {
+        top_strip: "✅ Registered Public Charitable Trust (Reg No: E/177472) • Gandhinagar, Gujarat • 100% Transparent Grassroots Seva",
         org_name: "પરમાર ભરત ફાઉન્ડેશન",
         nav_vol: "સેવક બનો",
         hero_badge: "ગાંધીનગર, ગુજરાત • રજી. નં. E/177472",
         hero_title: "ચાલો આપણા બાળકોને આપણે મદદ કરીએ, આપણે નહીં કરીએ તો કોણ કરશે?",
-        hero_sub: "ઝૂંપડપટ્ટીના ભૂખ્યા બાળકોને નિયમિત ભોજન, ગરીબ બાળકોને શિક્ષણ, શિયાળામાં ગરમ જેકેટ-ધાબળા અને વડીલોની નિઃસ્વાર્થ સેવા — તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.",
+        hero_sub: "ઝૂંપડપટ્ટીના ભૂખ્યા બાળકોને નિયમિત ભોજન, ગરીબ બાળકોને ચપ્પલ અને વસ્ત્ર વિતરણ, શિયાળામાં ગરમ જેકેટ-ધાબળા અને વડીલોની નિઃસ્વાર્થ સેવા — દેશ-વિદેશથી તમારો એક નાનો સહયોગ કોઈનું જીવન બદલી શકે છે.",
         btn_donate: "સેવામાં યોગદાન આપો",
-        btn_inq: "પૂછપરછ / સેવા જોડાણ",
+        btn_ch: "Instagram ચેનલમાં જોડાઓ",
         stat_ig: "Instagram સેવા પરિવાર",
         stat_fb: "Facebook ફોલોઅર્સ",
         stat_posts: "સેવા કાર્યોની ઝલક",
         stat_help: "24×7 સેવા હેલ્પલાઇન",
+        ch_badge: "📢 LIVE SEVA UPDATES • INSTAGRAM CHANNEL",
+        ch_title: "પરમાર ભરત ફાઉન્ડેશનની ઓફિશિયલ Instagram ચેનલમાં જોડાઓ",
+        ch_desc: "રોજિંદા સેવા કાર્યોના લાઈવ ફોટા, વીડિયો, દાનની પારદર્શક વિગતો અને આગામી સેવા અભિયાનની માહિતી સીધી તમારા Instagram પર મેળવો.",
+        ch_btn: "ચેનલમાં જોડાઓ (Join Channel)",
         hl_tag: "🍛 અમારું મુખ્ય સેવા અભિયાન • અન્નદાન મહાદાન",
         hl_title: "ઝૂંપડપટ્ટીના ગરીબ બાળકોને નિયમિત પૌષ્ટિક ભોજન",
-        hl_desc: "“પૈસા બેંકમાં રહી જશે, પણ કોઈને કરાવેલું ભોજન પરલોકમાં સાથે આવશે.” — ગાંધીનગરના ઝૂંપડપટ્ટી વિસ્તારોમાં રહેતા ભૂખ્યા બાળકોને અમારી ટીમ દ્વારા દર અઠવાડિયે પ્રેમથી ગરમ ભોજન જમાડવામાં આવે છે.",
+        hl_desc: "“પૈસા બેંકમાં રહી જશે, પણ કોઈને કરાવેલું ભોજન પરલોકમાં સાથે આવશે.” — ગાંધીનગરના ઝૂંપડપટ્ટી વિસ્તારોમાં રહેતા ભૂખ્યા બાળકોને અમારી ટીમ દ્વારા દર અઠવાડિયે પ્રેમથી ગરમ ભોજન જમાડવામાં આવે છે. તમારા જન્મદિવસ કે શુભ પ્રસંગે બાળકોને ભોજન કરાવી પુણ્યનું ભાથું બાંધો.",
         hl_btn: "બાળકોના ભોજનમાં જોડાઓ",
-        camp_tag: "❄️ ચાલુ શિયાળુ સેવા અભિયાન",
-        camp_title: "આ શિયાળામાં ઝૂંપડપટ્ટીના બાળકોને જેકેટ, બ્લેન્કેટ, હાથના મોજા અને ટોપી દાન કરીએ",
-        camp_desc: "“ઠંડી બધાને લાગે છે, પણ રક્ષણ બધાને નથી મળતું... આ બાળકો માટે આગળ આવો.”",
-        camp_btn: "બાળકો માટે જેકેટ આપો",
-        gal_title: "સેવા કાર્યોની જીવંત ઝલક",
-        gal_sub: "ગાંધીનગર અને આસપાસના વિસ્તારોમાં થયેલા માનવતાવાદી સેવા કાર્યો",
-        g1_tag: "અન્નદાન મહાદાન", g1_t: "ઝૂંપડપટ્ટીના બાળકોને ભોજન", g1_d: "એક ટંકનું ભોજન કરાવીને મળેલી દુઆ લાખો રૂપિયાથી કિંમતી છે",
-        g2_tag: "જન્મદિવસ સેવા", g2_t: "ગરીબ બાળકો સાથે જન્મદિવસ ઉજવણી", g2_d: "કેક કાપવા કરતા ભૂખ્યાને ભોજન કરાવવું શ્રેષ્ઠ ઉજવણી",
-        g3_tag: "શિયાળુ રક્ષણ", g3_t: "જેકેટ, બ્લેન્કેટ, ટોપી અને મોજા વિતરણ", g3_d: "આવો, આપણો નાનો સહયોગ કોઈના શિયાળાને હૂંફાળો બનાવે",
-        g4_tag: "બાળ સંભાળ અને શિક્ષણ", g4_t: "નાના બાળકોને પ્રેમ, કપડાં અને શિક્ષણ સહાય", g4_d: "દરેક બાળકના ચહેરા પર સ્મિત એ જ સાચો સંતોષ",
-        g5_tag: "વડીલ અને જરૂરિયાતમંદ સેવા", g5_t: "વૃદ્ધો અને શ્રમજીવી પરિવારોને સહાય", g5_d: "પથ્થર પૂજવાથી ભગવાન મળે કે ન મળે, મદદ કરવાથી જરૂર મળે છે",
-        g6_tag: "રાશન અને પર્યાવરણ સેવા", g6_t: "રાશન કિટ અને પ્રકૃતિ સંરક્ષણ", g6_d: "જ્યાં સુધી કોઈ ભૂખ્યો તડપે છે, ત્યાં સુધી મંદિરમાં ચઢાવેલું અન્ન અધૂરું છે",
+        gal_title: "સેવા કાર્યોની જીવંત ઝલક (Real Ground Seva)",
+        gal_sub: "ગાંધીનગર અને આસપાસના વિસ્તારોમાં થયેલા માનવતાવાદી સેવા કાર્યો — કોઈ પણ સેવામાં જોડાવા ફોટો પર ક્લિક કરો",
+        g1_tag: "અન્નદાન મહાદાન", g1_t: "બાળકોને ગરમ થાળી ભોજન વિતરણ", g1_d: "ભૂખ્યા બાળકોના હાથમાં પ્રેમથી ભોજનની થાળી",
+        g2_tag: "સેવા રથ અભિયાન", g2_t: "ઝૂંપડપટ્ટી વિસ્તારમાં ભોજન સેવા", g2_d: "“જે કર્મ સારું કરજો, તેનાથી મોટો કોઈ ધર્મ નથી”",
+        g3_tag: "જન્મદિવસ ઉજવણી", g3_t: "દાતાઓના શુભ પ્રસંગે બાળ ભોજન", g3_d: "બાળકોના ચહેરા પર સ્મિત સાથે યાદગાર ઉજવણી",
+        g4_tag: "ફૂટવેર અને વસ્ત્ર સેવા", g4_t: "બહેનો અને બાળકોને ચપ્પલ વિતરણ", g4_d: "ઉઘાડા પગે ચાલતા જરૂરિયાતમંદો માટે માનવતાની પહેલ",
+        g5_tag: "બાળ પોષણ સેવા", g5_t: "બાળકોને ગરમ નાસ્તો અને મીઠાઈ વિતરણ", g5_d: "નાના ભૂલકાંઓ માટે પ્રેમભર્યો પૌષ્ટિક આહાર",
+        g6_tag: "વડીલ અને પરિવાર સેવા", g6_t: "વૃદ્ધ માતાઓ અને બાળકોની સંભાળ", g6_d: "સમાજના છેવાડાના પરિવારો સુધી પહોંચતી મદદ",
+        g7_tag: "બાળ કલ્યાણ અભિયાન", g7_t: "બાળકોના ચહેરા પર ખુશી અને સુરક્ષા", g7_d: "શિયાળામાં ગરમ વસ્ત્રો અને શિક્ષણ માટે સહયોગ",
+        g8_tag: "યુવા સેવા ટીમ", g8_t: "વિદ્યાર્થીઓ અને સ્વયંસેવકોની સહભાગિતા", g8_d: "તમે પણ અમારી સેવા ટીમ સાથે જોડાઈ શકો છો",
+        g_act: "👉 આ સેવામાં જોડાવા ક્લિક કરો",
+        g8_act: "👉 સ્વયંસેવક બનવા ક્લિક કરો",
         q_heading: "સેવા સંદેશ અને પ્રેરણા",
         q1: "“પૈસા બેંકમાં રહી જશે, પણ કોઈને કરાવેલું ભોજન પરલોકમાં સાથે આવશે.”",
         q2: "“દાન જ્યારે દિલથી અપાય છે, ત્યારે ઉપરવાળો એનું વ્યાજ સહિત અનેકગણું પરત કરે છે.”",
@@ -803,6 +915,7 @@
         q4: "“પૈસાથી માત્ર સુખ ખરીદી શકાય છે, પણ ખુશી તો કોઈ જરૂરિયાતમંદની મદદ કરીને જ મળે છે.”",
         don_title: "સેવા કાર્યમાં તમારું યોગદાન આપો",
         don_desc: "નીચેના કોઈપણ સેવા વિકલ્પ પર ક્લિક કરો, સીધો WhatsApp પર સંસ્થાનો સત્તાવાર સંદેશ ખુલશે:",
+        nri_note: "🌍 For Out of India (NRI / International Donors): વિદેશથી યોગદાન આપવા માટે સીધો +91 95124 57008 પર Call અથવા WhatsApp કરો.",
         don_wa_btn: "WhatsApp પર સેવા યોગદાન માટે જોડાઓ",
         bank_head: "🏦 બેંક ખાતાની સત્તાવાર વિગતો",
         inq_title: "પૂછપરછ અને સેવા જોડાણ કેન્દ્ર",
@@ -812,39 +925,44 @@
         f_name: "તમારું પૂરું નામ *",
         f_phone: "મોબાઇલ / WhatsApp નંબર (10 અંક) *",
         f_seva: "કઈ સેવા અથવા પૂછપરછ માટે સંપર્ક કરો છો? *",
-        f_city: "શહેર / વિસ્તાર અને સંદેશ *",
+        f_city: "શહેર / દેશ / વિસ્તાર અને સંદેશ *",
         inq_btn: "WhatsApp પર વિગત મોકલો",
         soc_title: "અમારી સાથે જોડાઓ",
-        soc_sub: "રોજિંદા સેવા કાર્યોના લાઈવ વીડિયો, અપડેટ્સ અને સીધો સંપર્ક"
+        soc_sub: "Instagram ચેનલ, પેજ અને WhatsApp પર રોજિંદા સેવા કાર્યોના અપડેટ્સ મેળવો"
       },
       hi: {
+        top_strip: "✅ Registered Public Charitable Trust (Reg No: E/177472) • Gandhinagar, Gujarat • 100% Transparent Grassroots Seva",
         org_name: "परमार भरत फाउंडेशन",
         nav_vol: "सेवक बनें",
         hero_badge: "गांधीनगर, गुजरात • रजि. नं. E/177472",
         hero_title: "चलो अपने बच्चों की हम मदद करें, हम नहीं करेंगे तो कौन करेगा?",
-        hero_sub: "झुग्गी-बस्ती के भूखे बच्चों को नियमित भोजन, गरीब बच्चों को शिक्षा, सर्दियों में गर्म जैकेट-कंबल और बुजुर्गों की निःस्वार्थ सेवा — आपका एक छोटा सहयोग किसी का जीवन बदल सकता है।",
+        hero_sub: "झुग्गी-बस्ती के भूखे बच्चों को नियमित भोजन, गरीब बच्चों को चप्पल और वस्त्र वितरण, सर्दियों में गर्म जैकेट-कंबल और बुजुर्गों की निःस्वार्थ सेवा — देश-विदेश से आपका एक छोटा सहयोग किसी का जीवन बदल सकता है।",
         btn_donate: "सेवा में योगदान दें",
-        btn_inq: "पूछताछ / सेवा जुड़ाव",
+        btn_ch: "Instagram चैनल से जुड़ें",
         stat_ig: "Instagram सेवा परिवार",
         stat_fb: "Facebook फॉलोअर्स",
         stat_posts: "सेवा कार्यों की झलक",
         stat_help: "24×7 सेवा हेल्पलाइन",
+        ch_badge: "📢 LIVE SEVA UPDATES • INSTAGRAM CHANNEL",
+        ch_title: "परमार भरत फाउंडेशन के आधिकारिक Instagram चैनल से जुड़ें",
+        ch_desc: "दैनिक सेवा कार्यों के लाइव फोटो, वीडियो, दान की पारदर्शी जानकारी और आगामी सेवा अभियान के अपडेट सीधे अपने Instagram पर पाएं।",
+        ch_btn: "चैनल से जुड़ें (Join Channel)",
         hl_tag: "🍛 हमारा मुख्य सेवा अभियान • अन्नदान महादान",
         hl_title: "झुग्गी-बस्ती के गरीब बच्चों को नियमित पौष्टिक भोजन",
         hl_desc: "“पैसा बैंक में रह जाएगा, पर किसी को कराया हुआ भोजन परलोक में साथ आएगा।” — गांधीनगर की झुग्गी-बस्तियों में बच्चों को हर सप्ताह प्रेम से गर्म भोजन कराया जाता है।",
         hl_btn: "बच्चों के भोजन से जुड़ें",
-        camp_tag: "❄️ चालू शीतकालीन सेवा अभियान",
-        camp_title: "इस सर्दी में झुग्गी-बस्ती के बच्चों को जैकेट, कंबल, दस्ताने और टोपी दान करें",
-        camp_desc: "“ठंड सबको लगती है, पर सुरक्षा सबको नहीं मिलती... इन बच्चों के लिए आगे आएं।”",
-        camp_btn: "बच्चों के लिए जैकेट दें",
-        gal_title: "सेवा कार्यों की जीवंत झलक",
-        gal_sub: "गांधीनगर और आसपास के क्षेत्रों में किए गए मानवीय सेवा कार्य",
-        g1_tag: "अन्नदान महादान", g1_t: "झुग्गी-बस्ती के बच्चों को भोजन", g1_d: "एक समय का भोजन कराने से मिली दुआ लाखों रुपयों से कीमती है",
-        g2_tag: "जन्मदिन सेवा", g2_t: "गरीब बच्चों के साथ जन्मदिन उत्सव", g2_d: "केक काटने से बेहतर भूखे को भोजन कराना है",
-        g3_tag: "शीतकालीन सुरक्षा", g3_t: "जैकेट, कंबल, टोपी और मोजे वितरण", g3_d: "आपका छोटा सहयोग किसी की सर्दी को गर्मजोशी भरा बना सकता है",
-        g4_tag: "बाल देखभाल और शिक्षा", g4_t: "छोटे बच्चों को प्यार, कपड़े और शिक्षा सहायता", g4_d: "हर बच्चे के चेहरे पर मुस्कान ही सच्चा संतोष है",
-        g5_tag: "बुजुर्ग एवं ज़रूरतमंद सेवा", g5_t: "बुजुर्गों और श्रमिक परिवारों को सहायता", g5_d: "मदद करने से ही सच्चे ईश्वर के दर्शन होते हैं",
-        g6_tag: "राशन और पर्यावरण सेवा", g6_t: "राशन किट और प्रकृति संरक्षण", g6_d: "जब तक कोई भूखा तड़प रहा है, तब तक सेवा ही सबसे बड़ा धर्म है",
+        gal_title: "सेवा कार्यों की जीवंत झलक (Real Ground Seva)",
+        gal_sub: "गांधीनगर और आसपास के क्षेत्रों में किए गए मानवीय सेवा कार्य — किसी भी सेवा से जुड़ने के लिए फोटो पर क्लिक करें",
+        g1_tag: "अन्नदान महादान", g1_t: "बच्चों को गर्म थाली भोजन वितरण", g1_d: "भूखे बच्चों के हाथों में प्रेम से भोजन की थाली",
+        g2_tag: "सेवा रथ अभियान", g2_t: "झुग्गी-बस्ती क्षेत्र में भोजन सेवा", g2_d: "“अच्छा कर्म ही सबसे बड़ा धर्म है”",
+        g3_tag: "जन्मदिन उत्सव", g3_t: "दाताओं के शुभ अवसर पर बाल भोजन", g3_d: "बच्चों के चेहरे पर मुस्कान के साथ यादगार उत्सव",
+        g4_tag: "फुटवेयर और वस्त्र सेवा", g4_t: "बहनों और बच्चों को चप्पल वितरण", g4_d: "नंगे पैर चलने वाले ज़रूरतमंदों के लिए मानवता की पहल",
+        g5_tag: "बाल पोषण सेवा", g5_t: "बच्चों को गर्म नाश्ता और मिठाई वितरण", g5_d: "नन्हे बच्चों के लिए प्रेमभरा पौष्टिक आहार",
+        g6_tag: "बुजुर्ग और परिवार सेवा", g6_t: "वृद्ध माताओं और बच्चों की देखभाल", g6_d: "समाज के अंतिम परिवारों तक पहुँचती मदद",
+        g7_tag: "बाल कल्याण अभियान", g7_t: "बच्चों के चेहरे पर खुशी और सुरक्षा", g7_d: "सर्दियों में गर्म कपड़े और शिक्षा के लिए सहयोग",
+        g8_tag: "युवा सेवा टीम", g8_t: "छात्रों और स्वयंसेवकों की सहभागिता", g8_d: "आप भी हमारी सेवा टीम से जुड़ सकते हैं",
+        g_act: "👉 इस सेवा से जुड़ने के लिए क्लिक करें",
+        g8_act: "👉 स्वयंसेवक बनने के लिए क्लिक करें",
         q_heading: "सेवा संदेश और प्रेरणा",
         q1: "“पैसा बैंक में रह जाएगा, पर किसी को कराया हुआ भोजन परलोक में साथ आएगा।”",
         q2: "“दान जब दिल से दिया जाता है, तो ऊपरवाला ब्याज सहित कई गुना लौटाता है।”",
@@ -852,6 +970,7 @@
         q4: "“पैसे से सिर्फ सुख खरीदा जा सकता है, खुशी तो किसी ज़रूरतमंद की मदद करके ही मिलती है।”",
         don_title: "सेवा कार्य में अपना योगदान दें",
         don_desc: "नीचे दिए गए किसी भी सेवा विकल्प पर क्लिक करें, सीधा WhatsApp पर आधिकारिक संदेश खुलेगा:",
+        nri_note: "🌍 For Out of India (NRI / International Donors): विदेश से योगदान देने के लिए सीधे +91 95124 57008 पर Call या WhatsApp करें।",
         don_wa_btn: "WhatsApp पर सेवा योगदान के लिए जुड़ें",
         bank_head: "🏦 बैंक खाते का आधिकारिक विवरण",
         inq_title: "पूछताछ और सेवा जुड़ाव केंद्र",
@@ -861,39 +980,44 @@
         f_name: "आपका पूरा नाम *",
         f_phone: "मोबाइल / WhatsApp नंबर (10 अंक) *",
         f_seva: "किस सेवा या पूछताछ के लिए संपर्क कर रहे हैं? *",
-        f_city: "शहर / क्षेत्र और संदेश *",
+        f_city: "शहर / देश / क्षेत्र और संदेश *",
         inq_btn: "WhatsApp पर विवरण भेजें",
         soc_title: "हमसे जुड़ें",
-        soc_sub: "दैनिक सेवा कार्यों के लाइव वीडियो, अपडेट और सीधा संपर्क"
+        soc_sub: "Instagram चैनल, पेज और WhatsApp पर दैनिक सेवा कार्यों के अपडेट पाएं"
       },
       en: {
+        top_strip: "✅ Registered Public Charitable Trust (Reg No: E/177472) • Gandhinagar, Gujarat • 100% Transparent Grassroots Seva",
         org_name: "Parmar Bharat Foundation",
         nav_vol: "Join Volunteer",
         hero_badge: "Gandhinagar, Gujarat • Reg No: E/177472",
         hero_title: "Let's Help Our Children Together — If Not Us, Who Will?",
-        hero_sub: "Regular nutritious meals for slum children, education for underprivileged kids, winter jackets & blankets, and selfless care for elders — your small support can transform a life.",
+        hero_sub: "Regular nutritious meals for slum children, footwear & clothes distribution, winter jackets & blankets, and selfless care for elders — your small support from India or abroad can transform a life.",
         btn_donate: "Contribute to Seva",
-        btn_inq: "Inquiry / Join Seva",
+        btn_ch: "Join Instagram Channel",
         stat_ig: "Instagram Seva Family",
         stat_fb: "Facebook Followers",
         stat_posts: "Seva Activities Shared",
         stat_help: "24×7 Seva Helpline",
+        ch_badge: "📢 LIVE SEVA UPDATES • INSTAGRAM CHANNEL",
+        ch_title: "Join Parmar Bharat Foundation Official Instagram Channel",
+        ch_desc: "Get daily live ground-level seva photos, videos, transparent donation updates, and upcoming drives directly on Instagram.",
+        ch_btn: "Join Channel Now",
         hl_tag: "🍛 Primary Mission • Annadan Mahadan",
         hl_title: "Regular Nutritious Meals for Slum Children",
         hl_desc: "“Money stays in the bank, but feeding someone hungry goes with you beyond life.” — Every week, our team serves warm, fresh meals with love to slum children across Gandhinagar.",
         hl_btn: "Join Slum Kids Food Drive",
-        camp_tag: "❄️ Active Winter Relief Drive",
-        camp_title: "Let's Donate Jackets, Blankets, Gloves & Caps to Slum Children This Winter",
-        camp_desc: "“Everyone feels the cold, yet not everyone has protection... Step forward for these children.”",
-        camp_btn: "Donate Jackets for Kids",
-        gal_title: "Glimpses of Ground Seva",
-        gal_sub: "Humanitarian drives conducted across Gandhinagar and nearby villages",
-        g1_tag: "Food Drive", g1_t: "Meals for Slum Children", g1_d: "Blessings earned from feeding a hungry child are priceless",
-        g2_tag: "Birthday Seva", g2_t: "Celebrating Birthdays with Kids", g2_d: "Feeding hungry children is the noblest birthday celebration",
-        g3_tag: "Winter Relief", g3_t: "Jackets, Blankets, Caps & Gloves", g3_d: "Your small help can keep a child warm this winter",
-        g4_tag: "Child Care & Education", g4_t: "Clothes, Care & School Support", g4_d: "A smile on every child's face is true fulfillment",
-        g5_tag: "Elders & Needy Care", g5_t: "Supporting Elders & Daily Wage Families", g5_d: "True service to humanity is service to the Divine",
-        g6_tag: "Ration & Nature", g6_t: "Grocery Kits & Environment Care", g6_d: "Feeding the hungry is the highest form of worship",
+        gal_title: "Glimpses of Real Ground Seva",
+        gal_sub: "Humanitarian drives conducted across Gandhinagar and nearby villages — Tap any photo to join that Seva",
+        g1_tag: "Annadan Mahadan", g1_t: "Hot Meal Thali Distribution", g1_d: "Serving fresh nutritious meals to hungry children",
+        g2_tag: "Seva Rath Drive", g2_t: "Slum Community Food Service", g2_d: "Good deeds are the highest form of humanity",
+        g3_tag: "Birthday Seva", g3_t: "Celebrating Birthdays with Kids", g3_d: "Making special occasions memorable with children's smiles",
+        g4_tag: "Footwear & Clothes", g4_t: "Slippers Distribution for Women & Kids", g4_d: "Protecting barefoot families in slum communities",
+        g5_tag: "Child Nutrition", g5_t: "Warm Snacks & Sweets Drive", g5_d: "Loving care and nutrition for young children",
+        g6_tag: "Elders & Family Care", g6_t: "Supporting Elderly Mothers & Families", g6_d: "Reaching the most vulnerable households",
+        g7_tag: "Child Welfare", g7_t: "Smiles, Warmth & Protection", g7_d: "Winter jackets, blankets, and school support",
+        g8_tag: "Youth Volunteers", g8_t: "Students & Youth Participation", g8_d: "Join our active volunteer team on the ground",
+        g_act: "👉 Tap to join this Seva",
+        g8_act: "👉 Tap to become a Volunteer",
         q_heading: "Words of Seva & Inspiration",
         q1: "“Money stays in the bank, but feeding a hungry soul stays with you forever.”",
         q2: "“When charity is given from the heart, the Almighty returns it manifold.”",
@@ -901,6 +1025,7 @@
         q4: "“Money can buy comfort, but true happiness comes only from helping someone in need.”",
         don_title: "Contribute to Our Seva Mission",
         don_desc: "Tap any seva option below to open a pre-formatted official trust message on WhatsApp:",
+        nri_note: "🌍 For Out of India (NRI / International Donors): Call or WhatsApp directly at +91 95124 57008 for international support details.",
         don_wa_btn: "Connect on WhatsApp for Seva Contribution",
         bank_head: "🏦 Official Bank Account Details",
         inq_title: "Inquiry & Seva Connect Desk",
@@ -910,10 +1035,10 @@
         f_name: "Your Full Name *",
         f_phone: "Mobile / WhatsApp Number (10 Digits) *",
         f_seva: "Select Seva / Inquiry Topic *",
-        f_city: "City / Area & Message *",
+        f_city: "City / Country / Area & Message *",
         inq_btn: "Send Details on WhatsApp",
         soc_title: "Connect With Us",
-        soc_sub: "Watch daily ground-level seva reels, community updates, and direct contact"
+        soc_sub: "Join our Instagram Channel, Page, and WhatsApp for daily Seva updates"
       }
     };
 
